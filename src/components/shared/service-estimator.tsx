@@ -2,7 +2,18 @@
 
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, ArrowRight, RotateCcw, Sparkles } from 'lucide-react'
+import {
+  Check,
+  ArrowRight,
+  RotateCcw,
+  Sparkles,
+  BookOpen,
+  Briefcase,
+  Calculator,
+  ClipboardList,
+  FileText,
+  Users,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { services } from '@/src/lib/site-data'
 import Link from 'next/link'
@@ -29,6 +40,15 @@ const businessSizes = [
   { id: 'medium', label: 'Medium Business (11-50)', multiplier: 2.5 },
   { id: 'large', label: 'Large Business (50+)', multiplier: 4 },
 ]
+
+const serviceIcons = {
+  'book-open': BookOpen,
+  calculator: Calculator,
+  users: Users,
+  'file-text': FileText,
+  briefcase: Briefcase,
+  'clipboard-list': ClipboardList,
+}
 
 export function ServiceEstimator() {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
@@ -120,7 +140,8 @@ export function ServiceEstimator() {
                 <div className="grid grid-cols-2 gap-2">
                   {serviceOptions.map(service => {
                     const isSelected = selectedServices.includes(service.id)
-                    const ServiceIcon = services.find(s => s.id === service.id)?.icon
+                    const iconName = services.find(s => s.id === service.id)?.icon
+                    const ServiceIcon = iconName ? serviceIcons[iconName] : null
                     
                     return (
                       <motion.button

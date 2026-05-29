@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { siteConfig, navItems } from '@/src/lib/site-data'
+import { BirdLogo } from '../birdLogo'
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -59,18 +60,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Center Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/images/logo.png"
-            alt={siteConfig.name}
-            width={40}
-            height={40}
-            className="h-10 w-10"
-          />
-          <span className="hidden font-serif text-xl font-semibold tracking-tight sm:inline-block">
-            {siteConfig.name}
-          </span>
-        </Link>
+        <BirdLogo />
 
         {/* Desktop Right Navigation */}
         <div className="hidden items-center gap-4 lg:flex">

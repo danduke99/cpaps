@@ -2,10 +2,27 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  Calculator,
+  ClipboardList,
+  FileText,
+  Users,
+} from 'lucide-react'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import type { Service } from '@/src/lib/site-data'
+
+const serviceIcons = {
+  'book-open': BookOpen,
+  calculator: Calculator,
+  users: Users,
+  'file-text': FileText,
+  briefcase: Briefcase,
+  'clipboard-list': ClipboardList,
+}
 
 interface ServiceCardProps {
   service: Service
@@ -13,7 +30,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
-  const Icon = service.icon
+  const Icon = serviceIcons[service.icon]
 
   return (
     <motion.div

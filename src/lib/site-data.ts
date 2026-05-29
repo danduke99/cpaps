@@ -1,13 +1,3 @@
-import {
-  BookOpen,
-  Calculator,
-  Users,
-  FileText,
-  Briefcase,
-  ClipboardList,
-  type LucideIcon,
-} from 'lucide-react'
-
 export const siteConfig = {
   name: 'Caribbean Premier',
   fullName: 'Caribbean Premier Accounting & Professional Services',
@@ -51,7 +41,7 @@ export interface Service {
   id: string
   title: string
   description: string
-  icon: LucideIcon
+  icon: 'book-open' | 'calculator' | 'users' | 'file-text' | 'briefcase' | 'clipboard-list'
   features: string[]
 }
 
@@ -61,7 +51,7 @@ export const services: Service[] = [
     title: 'Bookkeeping',
     description:
       'Keep your financial records accurate and up-to-date with our comprehensive bookkeeping services.',
-    icon: BookOpen,
+    icon: 'book-open',
     features: [
       'Monthly reconciliations',
       'Accounts payable/receivable',
@@ -74,7 +64,7 @@ export const services: Service[] = [
     title: 'Tax Preparation',
     description:
       'Expert tax preparation services to ensure compliance and maximize your returns.',
-    icon: Calculator,
+    icon: 'calculator',
     features: [
       'Individual tax returns',
       'Business tax filings',
@@ -87,7 +77,7 @@ export const services: Service[] = [
     title: 'Payroll Support',
     description:
       'Reliable payroll processing to keep your team paid accurately and on time.',
-    icon: Users,
+    icon: 'users',
     features: [
       'Payroll processing',
       'Tax withholdings',
@@ -100,7 +90,7 @@ export const services: Service[] = [
     title: 'Financial Statements',
     description:
       'Clear, accurate financial statements that give you insight into your business performance.',
-    icon: FileText,
+    icon: 'file-text',
     features: [
       'Income statements',
       'Balance sheets',
@@ -113,7 +103,7 @@ export const services: Service[] = [
     title: 'Business Advisory',
     description:
       'Strategic guidance to help your business grow and achieve its financial goals.',
-    icon: Briefcase,
+    icon: 'briefcase',
     features: [
       'Financial planning',
       'Business strategy',
@@ -126,7 +116,7 @@ export const services: Service[] = [
     title: 'Administrative Services',
     description:
       'Professional administrative support to streamline your business operations.',
-    icon: ClipboardList,
+    icon: 'clipboard-list',
     features: [
       'Document management',
       'Filing systems',

@@ -3,6 +3,15 @@
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useRef, useEffect } from 'react'
 
+const PARTICLES = [
+  { left: '30%', top: '52%', duration: 2.4 },
+  { left: '44%', top: '28%', duration: 3.1 },
+  { left: '66%', top: '43%', duration: 2.8 },
+  { left: '54%', top: '68%', duration: 3.6 },
+  { left: '72%', top: '58%', duration: 2.2 },
+  { left: '28%', top: '72%', duration: 3.3 },
+]
+
 interface InteractiveLogoProps {
   className?: string
   size?: number
@@ -145,13 +154,13 @@ export function InteractiveLogo({ className = '', size = 120 }: InteractiveLogoP
           </div>
           
           {/* Floating particles */}
-          {[...Array(6)].map((_, i) => (
+          {PARTICLES.map((particle, i) => (
             <motion.div
               key={i}
               className="absolute h-1.5 w-1.5 rounded-full bg-brand-teal"
               style={{
-                left: `${20 + Math.random() * 60}%`,
-                top: `${20 + Math.random() * 60}%`,
+                left: particle.left,
+                top: particle.top,
               }}
               animate={{
                 y: [0, -10, 0],
@@ -159,7 +168,7 @@ export function InteractiveLogo({ className = '', size = 120 }: InteractiveLogoP
                 scale: [1, 1.2, 1],
               }}
               transition={{
-                duration: 2 + Math.random() * 2,
+                duration: particle.duration,
                 repeat: Infinity,
                 delay: i * 0.3,
               }}
