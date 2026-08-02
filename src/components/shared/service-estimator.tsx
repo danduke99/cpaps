@@ -15,30 +15,34 @@ import {
   Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { services } from '@/src/lib/site-data'
 import Link from 'next/link'
+import {
+  type Locale,
+  type Service,
+  type SiteContent,
+  withLocale,
+} from '@/src/lib/site-content'
 
 interface ServiceOption {
   id: string
-  title: string
   complexity: 'basic' | 'moderate' | 'comprehensive'
   baseHours: number
 }
 
 const serviceOptions: ServiceOption[] = [
-  { id: 'bookkeeping', title: 'Bookkeeping', complexity: 'moderate', baseHours: 8 },
-  { id: 'tax-preparation', title: 'Tax Preparation', complexity: 'comprehensive', baseHours: 12 },
-  { id: 'payroll-support', title: 'Payroll Support', complexity: 'basic', baseHours: 4 },
-  { id: 'financial-statements', title: 'Financial Statements', complexity: 'moderate', baseHours: 6 },
-  { id: 'business-advisory', title: 'Business Advisory', complexity: 'comprehensive', baseHours: 10 },
-  { id: 'administrative-services', title: 'Administrative Services', complexity: 'basic', baseHours: 5 },
+  { id: 'bookkeeping', complexity: 'moderate', baseHours: 8 },
+  { id: 'tax-preparation', complexity: 'comprehensive', baseHours: 12 },
+  { id: 'payroll-support', complexity: 'basic', baseHours: 4 },
+  { id: 'financial-statements', complexity: 'moderate', baseHours: 6 },
+  { id: 'business-advisory', complexity: 'comprehensive', baseHours: 10 },
+  { id: 'administrative-services', complexity: 'basic', baseHours: 5 },
 ]
 
 const businessSizes = [
-  { id: 'solo', label: 'Solo / Freelancer', multiplier: 1 },
-  { id: 'small', label: 'Small Business (1-10)', multiplier: 1.5 },
-  { id: 'medium', label: 'Medium Business (11-50)', multiplier: 2.5 },
-  { id: 'large', label: 'Large Business (50+)', multiplier: 4 },
+  { id: 'solo', multiplier: 1 },
+  { id: 'small', multiplier: 1.5 },
+  { id: 'medium', multiplier: 2.5 },
+  { id: 'large', multiplier: 4 },
 ]
 
 const serviceIcons = {
@@ -50,7 +54,16 @@ const serviceIcons = {
   'clipboard-list': ClipboardList,
 }
 
-export function ServiceEstimator() {
+function getServiceTitle(services: Service[], id: string) {
+  return services.find((service) => service.id === id)?.title || id
+}
+
+interface ServiceEstimatorProps {
+  locale: Locale
+  content: SiteContent
+}
+
+export function ServiceEstimator({ locale, content }: ServiceEstimatorProps) {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [businessSize, setBusinessSize] = useState<string>('')
   const [showResult, setShowResult] = useState(false)
@@ -86,15 +99,16 @@ export function ServiceEstimator() {
     }
 
     // Frequency recommendation
-    const frequency = totalHours > 30 ? 'Weekly' : totalHours > 15 ? 'Bi-weekly' : 'Monthly'
+    const frequency: 'Monthly' | 'Bi-weekly' | 'Weekly' =
+      totalHours > 30 ? 'Weekly' : totalHours > 15 ? 'Bi-weekly' : 'Monthly'
 
     return {
       totalHours: Math.round(totalHours),
       scopeLevel,
       frequency,
-      services: selectedServiceDetails.map(s => s.title),
+      services: selectedServiceDetails.map((s) => getServiceTitle(content.services, s.id)),
     }
-  }, [selectedServices, businessSize])
+  }, [selectedServices, businessSize, content.services])
 
   const handleReset = () => {
     setSelectedServices([])
@@ -111,7 +125,7 @@ export function ServiceEstimator() {
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-accent-purple" />
-            <h3 className="font-serif text-lg font-bold text-foreground">Service Estimator</h3>
+            <h3 className="font-serif text-lg font-bold text-foreground">{content.estimator.title}</h3>
           </div>
           {(selectedServices.length > 0 || businessSize) && (
             <button
@@ -119,7 +133,7 @@ export function ServiceEstimator() {
               className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
+              {content.estimator.reset}
             </button>
           )}
         </div>
@@ -135,12 +149,12 @@ export function ServiceEstimator() {
               {/* Services Selection */}
               <div className="mb-5">
                 <p className="mb-3 text-sm font-medium text-muted-foreground">
-                  Select services you need:
+                  {content.estimator.servicesPrompt}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   {serviceOptions.map(service => {
                     const isSelected = selectedServices.includes(service.id)
-                    const iconName = services.find(s => s.id === service.id)?.icon
+                    const iconName = content.services.find(s => s.id === service.id)?.icon
                     const ServiceIcon = iconName ? serviceIcons[iconName] : null
                     
                     return (
@@ -156,7 +170,7 @@ export function ServiceEstimator() {
                         }`}
                       >
                         {ServiceIcon && <ServiceIcon className="h-3.5 w-3.5 shrink-0" />}
-                        <span className="truncate">{service.title}</span>
+                        <span className="truncate">{getServiceTitle(content.services, service.id)}</span>
                         {isSelected && (
                           <motion.div
                             initial={{ scale: 0 }}
@@ -175,7 +189,7 @@ export function ServiceEstimator() {
               {/* Business Size */}
               <div className="mb-5">
                 <p className="mb-3 text-sm font-medium text-muted-foreground">
-                  Your business size:
+                  {content.estimator.sizePrompt}
                 </p>
                 <div className="space-y-2">
                   {businessSizes.map(size => (
@@ -193,7 +207,7 @@ export function ServiceEstimator() {
                           : 'border-border bg-background/50 text-muted-foreground hover:border-brand-teal/50 hover:text-foreground'
                       }`}
                     >
-                      {size.label}
+                      {content.estimator.sizeOptions[size.id as keyof typeof content.estimator.sizeOptions]}
                     </motion.button>
                   ))}
                 </div>
@@ -205,7 +219,7 @@ export function ServiceEstimator() {
                 disabled={!canShowResult}
                 className="w-full bg-accent-purple text-white hover:bg-accent-purple-deep disabled:opacity-50"
               >
-                Get Estimate
+                {content.ctas.primary}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </motion.div>
@@ -220,33 +234,33 @@ export function ServiceEstimator() {
               {/* Scope Level */}
               <div className="rounded-xl bg-gradient-to-br from-accent-purple/10 to-brand-teal/10 p-4">
                 <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Estimated Scope
+                  {content.estimator.resultTitle}
                 </p>
                 <p className="mt-1 font-serif text-2xl font-bold text-foreground">
-                  {estimate?.scopeLevel}
+                  {estimate ? content.estimator.scopeLabels[estimate.scopeLevel] : null}
                 </p>
               </div>
 
               {/* Details Grid */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg bg-background/80 p-3">
-                  <p className="text-xs text-muted-foreground">Est. Hours/Month</p>
+                  <p className="text-xs text-muted-foreground">{content.estimator.hoursLabel}</p>
                   <p className="mt-0.5 text-lg font-bold text-foreground">
                     {estimate?.totalHours}
                     <span className="text-xs font-normal text-muted-foreground"> hrs</span>
                   </p>
                 </div>
                 <div className="rounded-lg bg-background/80 p-3">
-                  <p className="text-xs text-muted-foreground">Recommended</p>
+                  <p className="text-xs text-muted-foreground">{content.estimator.frequencyLabel}</p>
                   <p className="mt-0.5 text-lg font-bold text-foreground">
-                    {estimate?.frequency}
+                    {estimate ? content.estimator.frequencyLabels[estimate.frequency] : null}
                   </p>
                 </div>
               </div>
 
               {/* Selected Services */}
               <div className="rounded-lg bg-background/80 p-3">
-                <p className="mb-2 text-xs text-muted-foreground">Services Selected</p>
+                <p className="mb-2 text-xs text-muted-foreground">{content.estimator.servicesLabel}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {estimate?.services.map(service => (
                     <span
@@ -266,17 +280,17 @@ export function ServiceEstimator() {
                   onClick={() => setShowResult(false)}
                   className="flex-1"
                 >
-                  Adjust
+                  {content.ctas.adjust}
                 </Button>
                 <Button asChild className="flex-1 bg-accent-purple text-white hover:bg-accent-purple-deep">
-                  <Link href="/contact">
-                    Get Quote
+                  <Link href={withLocale(locale, '/contact')}>
+                    {content.ctas.primary}
                   </Link>
                 </Button>
               </div>
 
               <p className="text-center text-xs text-muted-foreground">
-                This is a general estimate. Final scope determined after consultation.
+                {content.estimator.note}
               </p>
             </motion.div>
           )}

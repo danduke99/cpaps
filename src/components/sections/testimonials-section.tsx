@@ -4,9 +4,13 @@ import { motion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { SectionContainer } from '@/src/components/shared/section-container'
-import { testimonials } from '@/src/lib/site-data'
+import { type SiteContent } from '@/src/lib/site-content'
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  content: SiteContent
+}
+
+export function TestimonialsSection({ content }: TestimonialsSectionProps) {
   return (
     <SectionContainer>
       <motion.div
@@ -17,19 +21,18 @@ export function TestimonialsSection() {
         className="mb-12 text-center"
       >
         <p className="mb-4 text-sm font-medium uppercase tracking-wider text-accent-purple">
-          Testimonials
+          {content.testimonialsSection.eyebrow}
         </p>
         <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          What Our Clients Say
+          {content.testimonialsSection.title}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          {"Don't"} just take our word for it. {"Here's"} what our clients have to say
-          about working with Caribbean Premier.
+          {content.testimonialsSection.description}
         </p>
       </motion.div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {testimonials.map((testimonial, index) => (
+        {content.testimonials.map((testimonial, index) => (
           <motion.div
             key={testimonial.id}
             initial={{ opacity: 0, y: 20 }}
@@ -37,9 +40,16 @@ export function TestimonialsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
-            <Card className="h-full dark:bg-slate-900/50">
+            <Card className="h-full border-white/60 bg-white/90 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900/60 dark:shadow-black/20">
               <CardContent className="p-6">
-                <Quote className="mb-4 h-8 w-8 text-accent-purple/30" />
+                <div className="mb-4 flex items-center justify-between">
+                  <Quote className="h-8 w-8 text-accent-purple/30" />
+                  {testimonial.isPlaceholder ? (
+                    <span className="rounded-full bg-accent-purple/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent-purple">
+                      {content.testimonialsSection.placeholderBadge}
+                    </span>
+                  ) : null}
+                </div>
                 <p className="mb-6 leading-relaxed text-muted-foreground">
                   {testimonial.content}
                 </p>
