@@ -2,13 +2,26 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { siteConfig } from '@/src/lib/site-data'
+import {
+  businessConfig,
+  getContactValue,
+  type Locale,
+  type SiteContent,
+  withLocale,
+} from '@/src/lib/site-content'
 
-export function ContactCTA() {
+interface ContactCTAProps {
+  locale: Locale
+  content: SiteContent
+}
+
+export function ContactCTA({ locale, content }: ContactCTAProps) {
+  const whatsapp = getContactValue('whatsapp')
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-accent-purple/10 via-brand-teal/5 to-brand-cyan/10 py-20 dark:from-accent-purple/20 dark:via-slate-900 dark:to-brand-teal/10 lg:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-brand-teal/5 to-accent-purple/10 py-20 dark:from-slate-950 dark:via-slate-900 dark:to-brand-teal/10 lg:py-28">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-accent-purple/20 blur-3xl" />
@@ -23,11 +36,10 @@ export function ContactCTA() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Ready to Get Started?
+            {content.ctaSection.title}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Take the first step towards financial clarity. Contact us today for a
-            free consultation and see how we can help your business thrive.
+            {content.ctaSection.description}
           </p>
         </motion.div>
 
@@ -43,26 +55,40 @@ export function ContactCTA() {
             size="lg"
             className="group bg-accent-purple px-8 text-white hover:bg-accent-purple-deep"
           >
-            <Link href="/contact">
-              Contact Us
+            <Link href={withLocale(locale, '/contact')}>
+              {content.ctas.primary}
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="group border-brand-deep-teal text-brand-deep-teal hover:bg-brand-teal/10"
-          >
-            <a
-              href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
+          {whatsapp ? (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="group border-brand-deep-teal text-brand-deep-teal hover:bg-brand-teal/10"
             >
-              <MessageCircle className="mr-2 h-4 w-4" />
-              WhatsApp Us
-            </a>
-          </Button>
+              <a
+                href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-2 h-4 w-4" />
+                {content.ctas.secondaryWhatsapp}
+              </a>
+            </Button>
+          ) : (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="group border-brand-deep-teal text-brand-deep-teal hover:bg-brand-teal/10"
+            >
+              <a href={`mailto:${businessConfig.contact.email}`}>
+                <Mail className="mr-2 h-4 w-4" />
+                {content.ctas.secondaryEmail}
+              </a>
+            </Button>
+          )}
         </motion.div>
       </div>
     </section>

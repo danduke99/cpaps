@@ -13,7 +13,8 @@ import {
 } from 'lucide-react'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import type { Service } from '@/src/lib/site-data'
+import type { Locale, Service } from '@/src/lib/site-content'
+import { withLocale } from '@/src/lib/site-content'
 
 const serviceIcons = {
   'book-open': BookOpen,
@@ -26,10 +27,12 @@ const serviceIcons = {
 
 interface ServiceCardProps {
   service: Service
+  locale: Locale
+  ctaLabel: string
   index?: number
 }
 
-export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
+export function ServiceCard({ service, locale, ctaLabel, index = 0 }: ServiceCardProps) {
   const Icon = serviceIcons[service.icon]
 
   return (
@@ -68,8 +71,8 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             variant="ghost"
             className="group/btn p-0 text-accent-purple hover:bg-transparent hover:text-accent-purple-deep"
           >
-            <Link href="/contact">
-              Get Started
+            <Link href={withLocale(locale, '/contact')}>
+              {ctaLabel}
               <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
             </Link>
           </Button>

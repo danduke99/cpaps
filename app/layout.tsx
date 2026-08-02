@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
+import { businessConfig, getSiteContent } from '@/src/lib/site-content'
 import './globals.css'
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -20,25 +21,16 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Caribbean Premier | Accounting & Professional Services',
-    template: '%s | Caribbean Premier',
+    default: `${businessConfig.shortName} | Accounting & Professional Services`,
+    template: `%s | ${businessConfig.shortName}`,
   },
-  description:
-    'Professional accounting and business services for individuals and businesses in the Caribbean. Bookkeeping, tax preparation, payroll, and advisory services.',
-  keywords: [
-    'accounting',
-    'bookkeeping',
-    'tax preparation',
-    'payroll',
-    'business advisory',
-    'Caribbean',
-    'professional services',
-  ],
-  authors: [{ name: "D'Arcy Duffis Duke" }],
+  description: getSiteContent('en').metadata.siteDescription,
+  keywords: getSiteContent('en').metadata.keywords,
+  authors: [{ name: businessConfig.founder.name }],
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    siteName: 'Caribbean Premier',
+    locale: 'en_SX',
+    siteName: businessConfig.shortName,
   },
 }
 

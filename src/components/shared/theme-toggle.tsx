@@ -11,19 +11,30 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import type { SiteContent } from "@/src/lib/site-content"
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  content: SiteContent
+  className?: string
+  iconClassName?: string
+}
+
+export function ThemeToggle({
+  content,
+  className,
+  iconClassName,
+}: ThemeToggleProps) {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = React.useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  )
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="h-9 w-9">
-        <span className="sr-only">Toggle theme</span>
+      <Button variant="ghost" size="icon" className={className || 'h-9 w-9'}>
+        <span className="sr-only">{content.theme.toggle}</span>
       </Button>
     )
   }
@@ -34,30 +45,30 @@ export function ThemeToggle() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9"
+          className={className || 'h-9 w-9'}
         >
           {theme === "dark" ? (
-            <Moon className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
+            <Moon className={iconClassName || 'h-5 w-5 text-muted-foreground transition-colors hover:text-foreground'} />
           ) : theme === "light" ? (
-            <Sun className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
+            <Sun className={iconClassName || 'h-5 w-5 text-muted-foreground transition-colors hover:text-foreground'} />
           ) : (
-            <Monitor className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
+            <Monitor className={iconClassName || 'h-5 w-5 text-muted-foreground transition-colors hover:text-foreground'} />
           )}
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">{content.theme.toggle}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>
           <Sun className="mr-2 h-4 w-4" />
-          Light
+          {content.theme.light}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
           <Moon className="mr-2 h-4 w-4" />
-          Dark
+          {content.theme.dark}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
           <Monitor className="mr-2 h-4 w-4" />
-          System
+          {content.theme.system}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
