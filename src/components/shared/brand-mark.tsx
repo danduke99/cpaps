@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
-import { businessConfig } from '@/src/lib/site-content'
+import { getSiteContent } from '@/src/lib/site-content'
 
 interface BrandMarkProps {
   href?: string
@@ -17,6 +17,8 @@ export function BrandMark({
   className,
   showWordmark = true,
 }: BrandMarkProps) {
+  const brand = getSiteContent('en').business
+
   const content = (
     <div className={cn('flex items-center gap-3', className)}>
       <motion.div
@@ -37,7 +39,7 @@ export function BrandMark({
       {showWordmark ? (
         <div className="min-w-0">
           <p className="font-serif text-lg font-semibold tracking-tight text-foreground">
-            {businessConfig.shortName}
+            {brand.shortName}
           </p>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
             Accounting &amp; Professional Services
@@ -51,9 +53,5 @@ export function BrandMark({
     return content
   }
 
-  return (
-    <Link href={href} aria-label={businessConfig.fullName}>
-      {content}
-    </Link>
-  )
+  return <Link href={href} aria-label={brand.fullName}>{content}</Link>
 }

@@ -34,7 +34,7 @@ type LocalizedPageMeta = {
   description: string
 }
 
-type SiteContent = {
+export type SiteContent = {
   metadata: {
     defaultTitle: string
     titleTemplate: string
