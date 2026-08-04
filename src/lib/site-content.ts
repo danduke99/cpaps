@@ -1,1197 +1,847 @@
-import type { Metadata } from 'next'
-
-export const locales = ['en', 'es'] as const
-export type Locale = (typeof locales)[number]
-
-export const defaultLocale: Locale = 'en'
-
-export const serviceIds = [
-  'bookkeeping',
-  'tax-preparation',
-  'payroll-support',
-  'financial-statements',
-  'business-advisory',
-  'administrative-services',
-] as const
-
-export type ServiceId = (typeof serviceIds)[number]
-
-export type ServiceIcon =
-  | 'book-open'
-  | 'calculator'
-  | 'users'
-  | 'file-text'
-  | 'briefcase'
-  | 'clipboard-list'
+import type { Locale } from '@/src/lib/i18n'
 
 export interface Service {
-  id: ServiceId
-  title: string
-  description: string
-  icon: ServiceIcon
-  features: string[]
-}
-
-interface StepItem {
-  step: number
-  title: string
-  description: string
-}
-
-interface ValueItem {
-  title: string
-  description: string
-}
-
-interface HeroStep {
   id: string
+  icon:
+    | 'book-open'
+    | 'wallet'
+    | 'receipt'
+    | 'badge-dollar-sign'
+    | 'scale'
+    | 'file-text'
+    | 'files'
+    | 'briefcase'
+    | 'line-chart'
+    | 'monitor-check'
+    | 'building-2'
   title: string
-  subtitle: string
   description: string
 }
 
-interface TestimonialItem {
-  id: number
-  name: string
-  role: string
+export interface Testimonial {
+  id: string
   content: string
-  rating: number
-  isPlaceholder?: boolean
+  attribution: string
 }
 
-interface ThemeLabels {
-  toggle: string
-  light: string
-  dark: string
-  system: string
-}
-
-interface LanguageSwitcherContent {
-  label: string
-  locales: Record<Locale, string>
-}
-
-interface ContactMethodLabels {
-  phone: string
-  email: string
-  office: string
-  hours: string
-  phoneDescription: string
-  emailDescription: string
-  officeDescription: string
-  hoursDescription: string
-}
-
-interface FormContent {
+export interface WhyChooseItem {
   title: string
   description: string
-  labels: {
-    name: string
-    email: string
-    phone: string
-    service: string
-    appointmentType: string
-    message: string
-  }
-  placeholders: {
-    name: string
-    email: string
-    phone: string
-    message: string
-    service: string
-  }
-  appointmentOptions: {
-    office: string
-    remote: string
-    noPreference: string
-  }
-  serviceFallback: string
-  submit: string
-  submitting: string
-  reset: string
-  successTitle: string
-  successMessage: string
-  successCta: string
-  errorTitle: string
-  genericError: string
-  rateLimitError: string
-  honeypotLabel: string
 }
 
-export interface SiteContent {
-  locale: Locale
+type LocalizedPageMeta = {
+  title: string
+  description: string
+}
+
+type SiteContent = {
   metadata: {
-    siteTitle: string
-    siteDescription: string
-    keywords: string[]
-    homeTitle: string
-    homeDescription: string
-    aboutTitle: string
-    aboutDescription: string
-    servicesTitle: string
-    servicesDescription: string
-    contactTitle: string
-    contactDescription: string
+    defaultTitle: string
+    titleTemplate: string
+    description: string
   }
   nav: {
     home: string
     about: string
     services: string
     contact: string
-    allServices: string
-  }
-  heroBadge: string
-  ctas: {
-    primary: string
-    secondaryEmail: string
-    secondaryWhatsapp: string
-    viewAllServices: string
-    learnMore: string
-    getStarted: string
-    adjust: string
-  }
-  home: {
-    founderEyebrow: string
-    founderTitle: string
-    founderBody: string[]
-    stats: Array<{ value: string; label: string }>
-  }
-  homeHero: {
-    eyebrow: string
-    title: string
-    description: string
-  }
-  about: {
-    heroSubtitle: string
-    heroTitle: string
-    heroDescription: string
-    founderEyebrow: string
-    founderBody: string[]
-    missionEyebrow: string
-    missionTitle: string
-    missionDescription: string
-    valuesEyebrow: string
-    valuesTitle: string
-  }
-  servicesPage: {
-    heroSubtitle: string
-    heroTitle: string
-    heroDescription: string
-    eyebrow: string
-    processTitle: string
-    processDescription: string
-  }
-  contactPage: {
-    heroSubtitle: string
-    heroTitle: string
-    heroDescription: string
-    eyebrow: string
-    title: string
-    description: string
-    consultationCardTitle: string
-    consultationCardDescription: string
-    officeAvailability: string
-    remoteAvailability: string
-    marketCoverage: string
-    quickEmail: string
-  }
-  contactMethods: ContactMethodLabels
-  ctaSection: {
-    title: string
-    description: string
-  }
-  servicesSection: {
-    eyebrow: string
-    title: string
-    description: string
-  }
-  testimonialsSection: {
-    eyebrow: string
-    title: string
-    description: string
-    placeholderBadge: string
+    consultation: string
+    theme: string
+    language: string
+    openMenu: string
+    closeMenu: string
   }
   footer: {
     quickLinks: string
     services: string
     contact: string
-    markets: string
-    consultations: string
-    languages: string
     rights: string
-    founder: string
-    temporaryNote: string
+    founderLabel: string
   }
-  brand: {
+  business: {
+    shortName: string
+    fullName: string
+    founderName: string
     founderTitle: string
-    experienceLabel: string
-    marketLabel: string
-    languageLabel: string
-    consultationLabel: string
-    portraitLabel: string
-    temporaryBrandLabel: string
+    founderTitleShort: string
+    phoneDisplay: string
+    phoneHref: string
+    email: string
+    whatsappUrl: string
+    facebookUrl: string
+    addressLines: string[]
+    hours: string[]
+    founderPlaceholderAlt: string
   }
-  estimator: {
+  hero: {
+    eyebrow: string
     title: string
-    reset: string
-    servicesPrompt: string
-    sizePrompt: string
-    resultTitle: string
-    hoursLabel: string
-    frequencyLabel: string
-    servicesLabel: string
-    note: string
-    sizeOptions: Record<'solo' | 'small' | 'medium' | 'large', string>
-    scopeLabels: Record<'Light' | 'Standard' | 'Comprehensive', string>
-    frequencyLabels: Record<'Monthly' | 'Bi-weekly' | 'Weekly', string>
+    description: string
+    primaryCta: string
+    secondaryCta: string
+    helperTitle: string
+    helperPrompt: string
+    helperClientPrompt: string
+    helperReset: string
+    helperContinue: string
+    helperNote: string
+    helperProfiles: { id: string; label: string }[]
   }
-  theme: ThemeLabels
-  languageSwitcher: LanguageSwitcherContent
-  form: FormContent
-  values: ValueItem[]
-  howItWorks: StepItem[]
+  home: {
+    servicesEyebrow: string
+    servicesTitle: string
+    servicesDescription: string
+    servicesCta: string
+    whyEyebrow: string
+    whyTitle: string
+    whyDescription: string
+    founderEyebrow: string
+    founderTitle: string
+    founderBody: string[]
+    aboutLogoLabel: string
+    testimonialsEyebrow: string
+    testimonialsTitle: string
+    testimonialsDescription: string
+    ctaTitle: string
+    ctaDescription: string
+  }
+  about: {
+    meta: LocalizedPageMeta
+    heroEyebrow: string
+    heroTitle: string
+    heroDescription: string
+    body: string[]
+    founderCardTitle: string
+    founderCardDescription: string
+  }
+  servicesPage: {
+    meta: LocalizedPageMeta
+    heroEyebrow: string
+    heroTitle: string
+    heroDescription: string
+    cardCta: string
+  }
+  contactPage: {
+    meta: LocalizedPageMeta
+    heroEyebrow: string
+    heroTitle: string
+    heroDescription: string
+    reachOutTitle: string
+    reachOutDescription: string
+    formTitle: string
+    phoneLabel: string
+    emailLabel: string
+    officeLabel: string
+    hoursLabel: string
+    whatsappLabel: string
+    qrTitle: string
+    qrDescription: string
+    qrDownload: string
+  }
+  form: {
+    name: string
+    email: string
+    phone: string
+    service: string
+    clientProfile: string
+    preference: string
+    message: string
+    submit: string
+    submitting: string
+    successTitle: string
+    successMessage: string
+    sendAnother: string
+    errorMessage: string
+    placeholders: {
+      name: string
+      email: string
+      phone: string
+      service: string
+      clientProfile: string
+      preference: string
+      message: string
+    }
+    otherService: string
+    preferences: { value: string; label: string }[]
+    profiles: { value: string; label: string }[]
+    helperText: string
+  }
+  pageHeroLabels: {
+    brandLogoAlt: string
+  }
+  whyChoose: WhyChooseItem[]
   services: Service[]
-  testimonials: TestimonialItem[]
-  heroSteps: HeroStep[]
+  testimonials: Testimonial[]
 }
 
-export const businessConfig = {
+const baseBusiness = {
   shortName: 'Caribbean Premier',
   fullName: 'Caribbean Premier Accounting & Professional Services',
-  founder: {
-    name: "D'Arcy Duffis Duke",
-    title: 'Accountant & Founder',
-    experienceYears: 7,
-    portraitSrc: '/placeholder-user.jpg',
-  },
-  market: 'Sint Maarten',
-  supportedMarkets: ['Sint Maarten'],
-  languages: ['English', 'Spanish'],
-  consultations: ['In-office', 'Remote'],
-  description:
-    'Professional accounting support for individuals and businesses that need clarity, structure, and confidence.',
-  contact: {
-    email: 'info@carib-premier.com',
-    phone: '',
-    officeAddress: '',
-    whatsapp: '',
-    officeHours: '',
-  },
-  social: {
-    linkedin: '',
-    facebook: '',
-  },
-  assets: {
-    heroBackground: '/images/hero-bg.jpg',
-    founderPortrait: '/placeholder-user.jpg',
-  },
-} as const
+  founderName: "D'Arcy Duffis Duke",
+  founderTitle: 'Accountant & Founder',
+  founderTitleShort: 'Accountant',
+  phoneDisplay: '+1 721 580 7009',
+  phoneHref: '+17215807009',
+  email: 'info@carib-premier.com',
+  whatsappUrl: 'https://wa.me/17215807009',
+  facebookUrl: 'https://www.facebook.com/share/1F1Ymt7P4M/',
+  addressLines: [
+    'Walter J.A. Nisbeth Road #53',
+    'Philipsburg, Sint Maarten',
+    "Between Office World and Tracy's Nails",
+  ],
+  hours: [
+    'Monday-Thursday: 9:00 AM-4:00 PM',
+    'Friday: 9:00 AM-12:00 PM',
+  ],
+}
 
-const localizedContent: Record<Locale, Omit<SiteContent, 'locale'>> = {
+const content: Record<Locale, SiteContent> = {
   en: {
     metadata: {
-      siteTitle: 'Caribbean Premier | Accounting & Professional Services',
-      siteDescription:
-        'Accounting support for individuals and businesses in Sint Maarten, with consultations available in office or remotely.',
-      keywords: [
-        'Sint Maarten accountant',
-        'bookkeeping Sint Maarten',
-        'tax support Sint Maarten',
-        'Caribbean accounting services',
-        'professional services',
-      ],
-      homeTitle: 'Book a Consultation',
-      homeDescription:
-        'Caribbean Premier helps individuals and businesses in Sint Maarten stay organized, compliant, and confident.',
-      aboutTitle: 'About Caribbean Premier',
-      aboutDescription:
-        "Learn more about D'Arcy Duffis Duke and the client-first approach behind Caribbean Premier.",
-      servicesTitle: 'Services',
-      servicesDescription:
-        'Explore accounting and professional support for individuals and businesses in Sint Maarten.',
-      contactTitle: 'Book a Consultation',
-      contactDescription:
-        'Reach Caribbean Premier by email or request a consultation through the contact form.',
+      defaultTitle: 'Caribbean Premier Accounting & Professional Services',
+      titleTemplate: '%s | Caribbean Premier',
+      description:
+        'Bilingual accounting, payroll, tax compliance, and advisory support for individuals and businesses in Sint Maarten.',
     },
     nav: {
       home: 'Home',
       about: 'About',
       services: 'Services',
       contact: 'Contact',
-      allServices: 'All Services',
-    },
-    heroBadge: 'Accounting support in Sint Maarten',
-    ctas: {
-      primary: 'Book a Consultation',
-      secondaryEmail: 'Email Us',
-      secondaryWhatsapp: 'WhatsApp Us',
-      viewAllServices: 'View All Services',
-      learnMore: 'Learn More',
-      getStarted: 'Book a Consultation',
-      adjust: 'Adjust',
-    },
-    home: {
-      founderEyebrow: 'Meet the Founder',
-      founderTitle: 'Practical accounting support with a personal approach',
-      founderBody: [
-        "Caribbean Premier was built to support individuals and businesses in Sint Maarten with thoughtful, dependable accounting service.",
-        "D'Arcy works with clients in office or remotely, helping them stay organized, prepared, and confident without overpromising or overcomplicating the process.",
-      ],
-      stats: [
-        { value: '7', label: 'Years of experience' },
-        { value: 'EN / ES', label: 'English and Spanish support' },
-        { value: 'SXM', label: 'Focused on Sint Maarten' },
-        { value: 'Office / Remote', label: 'Consultations available' },
-      ],
-    },
-    homeHero: {
-      eyebrow: 'Accounting support in Sint Maarten',
-      title: 'Financial clarity for your next move.',
-      description:
-        'Practical accounting support for individuals and businesses, in office or remotely.',
-    },
-    about: {
-      heroSubtitle: 'About',
-      heroTitle: 'A clear, approachable accounting partner',
-      heroDescription:
-        'Caribbean Premier brings a professional, calm, and client-focused approach to accounting support in Sint Maarten.',
-      founderEyebrow: 'Founder',
-      founderBody: [
-        "D'Arcy Duffis Duke founded Caribbean Premier to make accounting support feel more accessible, more organized, and more useful for real day-to-day decisions.",
-        'The firm is designed for individuals and businesses who want thoughtful guidance, practical communication, and a consultation process that respects their time.',
-      ],
-      missionEyebrow: 'Mission',
-      missionTitle: 'Bring structure and confidence to every client conversation',
-      missionDescription:
-        'The goal is simple: provide reliable accounting and professional support that helps clients make informed decisions, stay prepared, and move forward with clarity.',
-      valuesEyebrow: 'Values',
-      valuesTitle: 'How Caribbean Premier works',
-    },
-    servicesPage: {
-      heroSubtitle: 'Services',
-      heroTitle: 'Support designed around real client needs',
-      heroDescription:
-        'Services are structured for individuals and businesses in Sint Maarten and can be adapted for in-office or remote consultations.',
-      eyebrow: 'Process',
-      processTitle: 'What to expect',
-      processDescription:
-        'A consultation starts with understanding your needs and recommending the right level of support.',
-    },
-    contactPage: {
-      heroSubtitle: 'Contact',
-      heroTitle: 'Book a consultation',
-      heroDescription:
-        'Tell us what you need and whether you prefer an in-office or remote appointment.',
-      eyebrow: 'Reach Out',
-      title: "We're here to help",
-      description:
-        'Use the form to request a consultation, ask a question, or outline the support you need. Email is ready now, and final phone and office details can be added before launch.',
-      consultationCardTitle: 'Consultation options',
-      consultationCardDescription:
-        'Appointments can be arranged in office or remotely depending on your needs.',
-      officeAvailability: 'In-office consultations available',
-      remoteAvailability: 'Remote consultations available',
-      marketCoverage: 'Serving Sint Maarten clients at launch',
-      quickEmail: 'Prefer email? Reach us directly.',
-    },
-    contactMethods: {
-      phone: 'Phone',
-      email: 'Email',
-      office: 'Office',
-      hours: 'Hours',
-      phoneDescription: 'Launch phone number to be added',
-      emailDescription: 'Send us a message anytime',
-      officeDescription: 'Final office address to be added',
-      hoursDescription: 'Consultations by appointment',
-    },
-    ctaSection: {
-      title: 'Ready to talk through your needs?',
-      description:
-        'Book a consultation to discuss your situation, your priorities, and the support that makes sense for you.',
-    },
-    servicesSection: {
-      eyebrow: 'What We Do',
-      title: 'Professional support for everyday accounting needs',
-      description:
-        'A polished starting service list is in place and remains easy to refine as launch details are finalized.',
-    },
-    testimonialsSection: {
-      eyebrow: 'Client Experience',
-      title: 'This section is ready for final testimonials',
-      description:
-        'We have kept the testimonial layout in place while avoiding invented client claims before launch.',
-      placeholderBadge: 'Replace before publishing',
+      consultation: 'Book a Consultation',
+      theme: 'Theme',
+      language: 'Language',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     footer: {
       quickLinks: 'Quick Links',
       services: 'Services',
       contact: 'Contact',
-      markets: 'Launch Market',
-      consultations: 'Consultations',
-      languages: 'Languages',
       rights: 'All rights reserved.',
-      founder: 'Founded by',
-      temporaryNote: 'Temporary launch placeholders remain for phone, address, testimonials, and social links.',
+      founderLabel: 'Founded by',
     },
-    brand: {
-      founderTitle: 'Accountant & Founder',
-      experienceLabel: 'Years of experience',
-      marketLabel: 'Launch market',
-      languageLabel: 'Languages',
-      consultationLabel: 'Consultations',
-      portraitLabel: 'Founder portrait placeholder',
-      temporaryBrandLabel: 'Temporary brand mark',
+    business: {
+      ...baseBusiness,
+      founderPlaceholderAlt: "Founder portrait placeholder for D'Arcy Duffis Duke",
     },
-    estimator: {
-      title: 'Consultation Helper',
-      reset: 'Reset',
-      servicesPrompt: 'Select the support you may need:',
-      sizePrompt: 'Select the client profile that fits best:',
-      resultTitle: 'Suggested consultation scope',
-      hoursLabel: 'Estimated monthly effort',
-      frequencyLabel: 'Suggested cadence',
-      servicesLabel: 'Selected services',
-      note: 'This is a planning aid only. Final scope is confirmed during consultation.',
-      sizeOptions: {
-        solo: 'Individual / Solo',
-        small: 'Small Business (1-10)',
-        medium: 'Growing Business (11-50)',
-        large: 'Larger Operation (50+)',
-      },
-      scopeLabels: {
-        Light: 'Light',
-        Standard: 'Standard',
-        Comprehensive: 'Comprehensive',
-      },
-      frequencyLabels: {
-        Monthly: 'Monthly',
-        'Bi-weekly': 'Bi-weekly',
-        Weekly: 'Weekly',
-      },
+    hero: {
+      eyebrow: 'Accounting support in Sint Maarten',
+      title: 'Financial clarity for your next move.',
+      description:
+        'Practical accounting support for individuals and businesses, in office or remotely.',
+      primaryCta: 'Book a Consultation',
+      secondaryCta: 'Message on WhatsApp',
+      helperTitle: 'Consultation Helper',
+      helperPrompt: 'Select the support you may need:',
+      helperClientPrompt: 'Select the client profile that fits best:',
+      helperReset: 'Reset',
+      helperContinue: 'Book a Consultation',
+      helperNote:
+        'Appointment preference can be requested now and confirmed after we review your consultation form.',
+      helperProfiles: [
+        { id: 'individual-solo', label: 'Individual / Solo' },
+        { id: 'small-business', label: 'Small Business (1-10)' },
+        { id: 'growing-business', label: 'Growing Business (11-50)' },
+        { id: 'large-operation', label: 'Larger Operation (50+)' },
+      ],
     },
-    theme: {
-      toggle: 'Toggle theme',
-      light: 'Light',
-      dark: 'Dark',
-      system: 'System',
+    home: {
+      servicesEyebrow: 'Services',
+      servicesTitle: 'Accounting support tailored to how you operate.',
+      servicesDescription:
+        'From everyday bookkeeping to tax filings and advisory support, Caribbean Premier helps you stay organized, compliant, and prepared.',
+      servicesCta: 'View All Services',
+      whyEyebrow: 'Why Choose Caribbean Premier?',
+      whyTitle: 'Reliable support built around your business.',
+      whyDescription:
+        'We combine practical accounting experience with responsive, personalized service for clients who need dependable financial support.',
+      founderEyebrow: 'About Caribbean Premier',
+      founderTitle: 'Professional support led by experience and care.',
+      founderBody: [
+        "With over 7 years of professional accounting and financial management experience, D'Arcy Duffis Duke founded Caribbean Premier A.P.S. to provide businesses with reliable bookkeeping, accounting, payroll, tax compliance, and financial advisory services.",
+        'Caribbean Premier is committed to helping entrepreneurs and established businesses maintain accurate financial records, remain compliant with local regulations, and make informed business decisions through professional, personalized service.',
+        'Services are available in English and Spanish.',
+      ],
+      aboutLogoLabel: 'Approved full brand logo',
+      testimonialsEyebrow: 'Testimonials',
+      testimonialsTitle: 'Trusted by business owners across industries.',
+      testimonialsDescription:
+        'These approved client remarks reflect the professionalism, consistency, and practical support Caribbean Premier brings to each relationship.',
+      ctaTitle: 'Ready to talk through your accounting needs?',
+      ctaDescription:
+        'Use the consultation form or message us on WhatsApp and we will follow up to confirm the best next step.',
     },
-    languageSwitcher: {
-      label: 'Language',
-      locales: {
-        en: 'English',
-        es: 'Español',
+    about: {
+      meta: {
+        title: 'About',
+        description:
+          "Learn about Caribbean Premier Accounting & Professional Services and founder D'Arcy Duffis Duke.",
       },
+      heroEyebrow: 'About',
+      heroTitle: 'Experienced accounting support for growing businesses.',
+      heroDescription:
+        'Caribbean Premier delivers bilingual accounting and compliance support with a practical, personalized approach.',
+      body: [
+        "With over 7 years of professional accounting and financial management experience, D'Arcy Duffis Duke founded Caribbean Premier A.P.S. to provide businesses with reliable bookkeeping, accounting, payroll, tax compliance, and financial advisory services.",
+        'Caribbean Premier is committed to helping entrepreneurs and established businesses maintain accurate financial records, remain compliant with local regulations, and make informed business decisions through professional, personalized service.',
+        'Services are available in English and Spanish.',
+      ],
+      founderCardTitle: "D'Arcy Duffis Duke",
+      founderCardDescription: 'Accountant & Founder',
+    },
+    servicesPage: {
+      meta: {
+        title: 'Services',
+        description:
+          'Explore Caribbean Premier accounting, payroll, tax compliance, QuickBooks, and advisory services.',
+      },
+      heroEyebrow: 'Services',
+      heroTitle: 'Professional services for every stage of business.',
+      heroDescription:
+        'Browse the full service line in the approved order, from monthly bookkeeping and payroll to profit tax filing and business registration support.',
+      cardCta: 'Start a Consultation',
+    },
+    contactPage: {
+      meta: {
+        title: 'Contact',
+        description:
+          'Contact Caribbean Premier by consultation form, WhatsApp, phone, or email.',
+      },
+      heroEyebrow: 'Contact',
+      heroTitle: 'Let’s discuss the support you need.',
+      heroDescription:
+        'The consultation form is the main intake path, and WhatsApp is available for quick follow-up and direct contact.',
+      reachOutTitle: 'Reach Caribbean Premier',
+      reachOutDescription:
+        'Share your needs through the form, call during office hours, or send a WhatsApp message. Consultation format can be requested as office, remote, or no preference.',
+      formTitle: 'Request a Consultation',
+      phoneLabel: 'Phone',
+      emailLabel: 'Email',
+      officeLabel: 'Office',
+      hoursLabel: 'Hours',
+      whatsappLabel: 'WhatsApp',
+      qrTitle: 'WhatsApp QR',
+      qrDescription:
+        'Scan or download this QR code to open the same WhatsApp contact link on another device.',
+      qrDownload: 'Download QR Code',
     },
     form: {
-      title: 'Request a consultation',
-      description:
-        'Share a little context so we can follow up appropriately.',
-      labels: {
-        name: 'Name',
-        email: 'Email',
-        phone: 'Phone',
-        service: 'Service needed',
-        appointmentType: 'Appointment preference',
-        message: 'Message',
-      },
-      placeholders: {
-        name: 'Your full name',
-        email: 'you@example.com',
-        phone: 'Phone number to be added if you prefer a call',
-        message: 'Tell us about your needs, timeline, or questions.',
-        service: 'Select a service',
-      },
-      appointmentOptions: {
-        office: 'In-office',
-        remote: 'Remote',
-        noPreference: 'No preference',
-      },
-      serviceFallback: 'Other / Not sure yet',
-      submit: 'Book a Consultation',
-      submitting: 'Sending request...',
-      reset: 'Send another request',
+      name: 'Name',
+      email: 'Email',
+      phone: 'Phone',
+      service: 'Service Needed',
+      clientProfile: 'Client Profile',
+      preference: 'Consultation Preference',
+      message: 'Message',
+      submit: 'Send Consultation Request',
+      submitting: 'Sending...',
       successTitle: 'Consultation request sent',
       successMessage:
-        "Thanks for reaching out. We'll review your message and follow up soon.",
-      successCta: 'Send Another Request',
-      errorTitle: 'Please review the form',
-      genericError: 'Something went wrong. Please try again in a moment.',
-      rateLimitError: 'Too many submissions in a short time. Please wait a few minutes and try again.',
-      honeypotLabel: 'Leave this field empty',
+        'Thank you for reaching out. Caribbean Premier will review your message and follow up to confirm next steps.',
+      sendAnother: 'Send Another Request',
+      errorMessage: 'Something went wrong. Please try again or contact us by WhatsApp.',
+      placeholders: {
+        name: 'Your full name',
+        email: 'your@email.com',
+        phone: '+1 721 ...',
+        service: 'Select a service',
+        clientProfile: 'Select a profile',
+        preference: 'Choose a preference',
+        message: 'Tell us about your business or the support you need.',
+      },
+      otherService: 'Other / Not Sure',
+      preferences: [
+        { value: 'office', label: 'Office' },
+        { value: 'remote', label: 'Remote' },
+        { value: 'no-preference', label: 'No Preference' },
+      ],
+      profiles: [
+        { value: 'individual-solo', label: 'Individual / Solo' },
+        { value: 'small-business', label: 'Small Business (1-10)' },
+        { value: 'growing-business', label: 'Growing Business (11-50)' },
+        { value: 'large-operation', label: 'Larger Operation (50+)' },
+      ],
+      helperText:
+        'Appointment type is requested here and confirmed after Caribbean Premier reviews your inquiry.',
     },
-    values: [
+    pageHeroLabels: {
+      brandLogoAlt: 'Caribbean Premier brand logo',
+    },
+    whyChoose: [
       {
-        title: 'Clear Communication',
+        title: 'Personalized Service',
         description:
-          'Straightforward explanations and practical next steps, without making the process feel overwhelming.',
+          'Each client receives attentive support shaped around their business structure, reporting needs, and preferred way of working.',
       },
       {
-        title: 'Dependable Support',
+        title: 'Professional Expertise',
         description:
-          'A calm, professional standard of service for individuals and businesses who need steady follow-through.',
+          'Accounting, payroll, tax, and financial-management experience support careful, practical service delivery.',
       },
       {
-        title: 'Bilingual Access',
+        title: 'Compliance You Can Count On',
         description:
-          'Support in English and Spanish to help clients communicate comfortably and clearly.',
+          'We help clients stay organized with filings, records, and reporting requirements that support ongoing compliance.',
       },
       {
-        title: 'Thoughtful Process',
+        title: 'Cloud-Based Accounting',
         description:
-          'Consultations are built around understanding your situation before recommending the right support.',
-      },
-    ],
-    howItWorks: [
-      {
-        step: 1,
-        title: 'Initial contact',
-        description:
-          'Share your needs, business context, or questions through the consultation form.',
+          'Digital workflows and cloud accounting tools help keep records accessible, current, and easier to manage.',
       },
       {
-        step: 2,
-        title: 'Consultation planning',
+        title: 'Comprehensive Business Support',
         description:
-          'We review the request and confirm whether an in-office or remote meeting fits best.',
+          'Clients can rely on one partner for bookkeeping, payroll, tax support, financial statements, planning, and registration assistance.',
       },
       {
-        step: 3,
-        title: 'Recommended support',
+        title: 'Bilingual Service',
         description:
-          'You receive a clear direction on the services that match your current needs.',
+          'Support is available in English and Spanish to make communication clearer and more comfortable for more clients.',
       },
       {
-        step: 4,
-        title: 'Ongoing follow-through',
+        title: 'Your Success Is Our Priority',
         description:
-          'If it is a fit, support continues with a steady, organized working relationship.',
+          'The goal is to provide dependable financial support that helps clients make informed decisions and move forward with confidence.',
       },
     ],
     services: [
       {
-        id: 'bookkeeping',
-        title: 'Bookkeeping',
-        description:
-          'Organized recordkeeping support to help clients stay current and prepared.',
+        id: 'bookkeeping-accounting',
         icon: 'book-open',
-        features: [
-          'Transaction organization',
-          'Monthly reconciliations',
-          'Record maintenance',
-          'Workflow-ready documentation',
-        ],
+        title: 'Bookkeeping & Accounting',
+        description:
+          'Accurate recording and maintenance of financial transactions using cloud-based accounting software such as QuickBooks Online. Includes bank reconciliations, account reconciliations, and monthly bookkeeping.',
       },
       {
-        id: 'tax-preparation',
-        title: 'Tax Preparation Support',
+        id: 'payroll-administration',
+        icon: 'wallet',
+        title: 'Payroll Administration',
         description:
-          'Preparation support for filings and documentation without promoting a separate online tax product.',
-        icon: 'calculator',
-        features: [
-          'Personal tax support',
-          'Business tax preparation support',
-          'Documentation review',
-          'Preparation guidance',
-        ],
+          'Complete payroll processing, salary calculations, payslip preparation, SZV and wage tax administration, and payroll reporting to ensure employees are paid accurately and on time.',
       },
       {
-        id: 'payroll-support',
-        title: 'Payroll Support',
+        id: 'monthly-tax-declarations',
+        icon: 'receipt',
+        title: 'Monthly Tax Declarations',
         description:
-          'Payroll coordination support to help teams stay organized and on schedule.',
-        icon: 'users',
-        features: [
-          'Payroll processing support',
-          'Payment scheduling',
-          'Payroll record organization',
-          'Reporting support',
-        ],
+          'Preparation and submission of monthly tax declarations, including Turnover Tax (TOT), Wage Tax, and SZV declarations, supporting compliance with Sint Maarten tax regulations.',
+      },
+      {
+        id: 'profit-tax-filing',
+        icon: 'badge-dollar-sign',
+        title: 'Profit Tax Filing',
+        description:
+          'Preparation and submission of annual profit tax returns for companies, maintaining accurate supporting documentation and identifying available deductions.',
+      },
+      {
+        id: 'tax-assessment-reviews-protests',
+        icon: 'scale',
+        title: 'Tax Assessment Reviews & Protests',
+        description:
+          'Review of tax assessments issued by the Tax Administration, including identifying discrepancies, preparing objections (protests), supporting documentation, and communicating with the relevant authorities.',
       },
       {
         id: 'financial-statements',
+        icon: 'file-text',
         title: 'Financial Statements',
         description:
-          'Clear reporting to help clients understand where they stand and what needs attention.',
-        icon: 'file-text',
-        features: [
-          'Income statements',
-          'Balance sheets',
-          'Cash flow visibility',
-          'Decision-ready summaries',
-        ],
+          'Preparation of profit and loss statements, balance sheets, and supporting schedules for management, lenders, investors, and regulatory purposes.',
       },
       {
-        id: 'business-advisory',
-        title: 'Business Advisory',
+        id: 'financial-compilations',
+        icon: 'files',
+        title: 'Financial Compilations',
         description:
-          'Practical financial guidance for business owners who want a clearer planning conversation.',
+          'Compilation of financial information into professionally prepared financial reports in accordance with applicable accounting standards.',
+      },
+      {
+        id: 'business-advisory-consultancy',
         icon: 'briefcase',
-        features: [
-          'Business planning support',
-          'Financial organization strategy',
-          'Operational discussion',
-          'Growth-minded guidance',
-        ],
+        title: 'Business Advisory & Consultancy',
+        description:
+          'Guidance on business growth, financial management, budgeting, internal controls, tax planning, and strategic decision-making.',
       },
       {
-        id: 'administrative-services',
-        title: 'Administrative Services',
+        id: 'business-plans-financial-projections',
+        icon: 'line-chart',
+        title: 'Business Plans & Financial Projections',
         description:
-          'Administrative support that keeps key documents and follow-up processes in better order.',
-        icon: 'clipboard-list',
-        features: [
-          'Document organization',
-          'Process support',
-          'Administrative coordination',
-          'Information readiness',
-        ],
+          'Preparation of business plans, cash-flow forecasts, budgets, and financial projections for startups, financing applications, investors, and business expansion.',
+      },
+      {
+        id: 'quickbooks-online-setup-support',
+        icon: 'monitor-check',
+        title: 'QuickBooks Online Setup & Support',
+        description:
+          'Setup, customization, migration, training, and ongoing support for QuickBooks Online.',
+      },
+      {
+        id: 'company-formation-business-registration',
+        icon: 'building-2',
+        title: 'Company Formation & Business Registration',
+        description:
+          'Assistance with company registration, Chamber of Commerce registration, business licensing, and related startup documentation.',
       },
     ],
     testimonials: [
       {
-        id: 1,
-        name: 'Client testimonial placeholder',
-        role: 'Replace before publishing',
+        id: 'gas-station-owner',
         content:
-          'A real client testimonial can be added here once approved for launch. The structure is intentionally ready without inventing claims or outcomes.',
-        rating: 5,
-        isPlaceholder: true,
+          '“For an organization to thrive and grow, it needs a motivated and dedicated team. Caribbean Premier brings professionalism, motivation, and teamwork to everything they do. We are proud to have them as part of our success.”',
+        attribution: 'Gas Station Owner',
       },
       {
-        id: 2,
-        name: 'Client testimonial placeholder',
-        role: 'Replace before publishing',
+        id: 'waste-management-owner',
         content:
-          'This space is reserved for a final approved testimonial that reflects the brand accurately and responsibly.',
-        rating: 5,
-        isPlaceholder: true,
+          '“Working with Caribbean Premier A.P.S. has been an excellent experience. Their team is highly professional, consistently delivers quality work on time, and has been a valuable partner to our waste management company. Keep up the outstanding work!”',
+        attribution: 'Waste Management Company Owner',
       },
       {
-        id: 3,
-        name: 'Client testimonial placeholder',
-        role: 'Replace before publishing',
+        id: 'boutique-store-team',
         content:
-          'The layout is in place for launch, but the final client voice should be supplied before the site is published.',
-        rating: 5,
-        isPlaceholder: true,
-      },
-    ],
-    heroSteps: [
-      {
-        id: 'intro',
-        title: 'Caribbean Premier',
-        subtitle: 'Accounting & Professional Services',
-        description:
-          'Accounting support for individuals and businesses in Sint Maarten, with a calm and professional consultation experience.',
+          '“The team at Caribbean Premier A.P.S. provides exceptional accounting services. They are efficient, professional, knowledgeable, and always friendly. We have been clients for over a year and continue to be impressed with the way they manage our accounts. Their dedication and expertise give us complete confidence in our financial operations.”',
+        attribution: 'Boutique Store Team',
       },
       {
-        id: 'organization',
-        title: 'Stay organized',
-        subtitle: 'Support that keeps records, questions, and next steps clear.',
-        description:
-          'From bookkeeping to general administrative support, the focus is on helping clients move forward with structure.',
+        id: 'architectural-construction-owner',
+        content:
+          '“Since switching to Caribbean Premier A.P.S., the level of service I have received has exceeded my expectations. Their team provides valuable financial advice and practical guidance that has helped me make better business decisions. I highly recommend their services.”',
+        attribution: 'Architectural & Construction Business Owner',
       },
       {
-        id: 'tax',
-        title: 'Plan with confidence',
-        subtitle: 'Professional support for preparation, compliance, and reporting.',
-        description:
-          'Clients can request help for tax preparation support, financial statements, and advisory conversations.',
-      },
-      {
-        id: 'cta',
-        title: 'Book a consultation',
-        subtitle: 'Meet in office or remotely.',
-        description:
-          'Use the contact form to request a consultation and share the kind of support you are looking for.',
+        id: 'satisfied-client',
+        content:
+          '“I am extremely satisfied with the services provided by Caribbean Premier A.P.S. My taxes were prepared and filed promptly, and the entire process was handled with professionalism, courtesy, and efficiency. I confidently recommend Caribbean Premier for all my accounting and tax needs.”',
+        attribution: 'Satisfied Client',
       },
     ],
   },
   es: {
     metadata: {
-      siteTitle: 'Caribbean Premier | Servicios Contables y Profesionales',
-      siteDescription:
-        'Apoyo contable para personas y empresas en Sint Maarten, con consultas presenciales o remotas.',
-      keywords: [
-        'contador Sint Maarten',
-        'contabilidad Sint Maarten',
-        'apoyo tributario Sint Maarten',
-        'servicios contables Caribe',
-        'servicios profesionales',
-      ],
-      homeTitle: 'Reserve una consulta',
-      homeDescription:
-        'Caribbean Premier ayuda a personas y empresas en Sint Maarten a mantenerse organizadas, preparadas y tranquilas.',
-      aboutTitle: 'Sobre Caribbean Premier',
-      aboutDescription:
-        'Conozca a D’Arcy Duffis Duke y el enfoque cercano al cliente de Caribbean Premier.',
-      servicesTitle: 'Servicios',
-      servicesDescription:
-        'Conozca el apoyo contable y profesional disponible para personas y empresas en Sint Maarten.',
-      contactTitle: 'Reserve una consulta',
-      contactDescription:
-        'Comuníquese con Caribbean Premier por correo o solicite una consulta mediante el formulario.',
+      defaultTitle: 'Caribbean Premier Accounting & Professional Services',
+      titleTemplate: '%s | Caribbean Premier',
+      description:
+        'Apoyo contable, de nómina, cumplimiento fiscal y asesoría financiera en inglés y español para personas y empresas en Sint Maarten.',
     },
     nav: {
       home: 'Inicio',
       about: 'Nosotros',
       services: 'Servicios',
       contact: 'Contacto',
-      allServices: 'Todos los Servicios',
-    },
-    heroBadge: 'Apoyo contable en Sint Maarten',
-    ctas: {
-      primary: 'Reserve una Consulta',
-      secondaryEmail: 'Escríbanos',
-      secondaryWhatsapp: 'Escríbanos por WhatsApp',
-      viewAllServices: 'Ver Todos los Servicios',
-      learnMore: 'Más Información',
-      getStarted: 'Reserve una Consulta',
-      adjust: 'Ajustar',
-    },
-    home: {
-      founderEyebrow: 'Conozca al Fundador',
-      founderTitle: 'Apoyo contable práctico con un trato cercano',
-      founderBody: [
-        'Caribbean Premier fue creado para apoyar a personas y empresas en Sint Maarten con un servicio contable confiable y bien pensado.',
-        'D’Arcy trabaja con clientes en la oficina o de forma remota, ayudándoles a mantenerse organizados, preparados y tranquilos sin promesas exageradas ni procesos complicados.',
-      ],
-      stats: [
-        { value: '7', label: 'Años de experiencia' },
-        { value: 'EN / ES', label: 'Atención en inglés y español' },
-        { value: 'SXM', label: 'Enfoque en Sint Maarten' },
-        { value: 'Oficina / Remoto', label: 'Consultas disponibles' },
-      ],
-    },
-    homeHero: {
-      eyebrow: 'Apoyo contable en Sint Maarten',
-      title: 'Claridad financiera para su próximo paso.',
-      description:
-        'Apoyo contable práctico para personas y empresas, en oficina o de forma remota.',
-    },
-    about: {
-      heroSubtitle: 'Nosotros',
-      heroTitle: 'Un aliado contable claro y accesible',
-      heroDescription:
-        'Caribbean Premier ofrece un enfoque profesional, cercano y orientado al cliente para el apoyo contable en Sint Maarten.',
-      founderEyebrow: 'Fundador',
-      founderBody: [
-        'D’Arcy Duffis Duke fundó Caribbean Premier para que el apoyo contable sea más accesible, más organizado y más útil para las decisiones del día a día.',
-        'La firma está pensada para personas y empresas que valoran una guía práctica, una comunicación clara y un proceso de consulta que respete su tiempo.',
-      ],
-      missionEyebrow: 'Misión',
-      missionTitle: 'Aportar estructura y confianza en cada conversación',
-      missionDescription:
-        'El objetivo es simple: brindar apoyo contable y profesional confiable para que cada cliente pueda tomar decisiones informadas y avanzar con claridad.',
-      valuesEyebrow: 'Valores',
-      valuesTitle: 'La manera de trabajar de Caribbean Premier',
-    },
-    servicesPage: {
-      heroSubtitle: 'Servicios',
-      heroTitle: 'Apoyo diseñado para necesidades reales',
-      heroDescription:
-        'Los servicios están organizados para personas y empresas en Sint Maarten y pueden adaptarse a consultas presenciales o remotas.',
-      eyebrow: 'Proceso',
-      processTitle: 'Qué puede esperar',
-      processDescription:
-        'La consulta comienza con entender su situación y recomendar el nivel de apoyo adecuado.',
-    },
-    contactPage: {
-      heroSubtitle: 'Contacto',
-      heroTitle: 'Reserve una consulta',
-      heroDescription:
-        'Cuéntenos lo que necesita e indíquenos si prefiere una cita en oficina o remota.',
-      eyebrow: 'Contáctenos',
-      title: 'Estamos para ayudarle',
-      description:
-        'Use el formulario para solicitar una consulta, hacer una pregunta o explicar el apoyo que necesita. El correo ya está listo y los datos finales de teléfono y oficina pueden añadirse antes del lanzamiento.',
-      consultationCardTitle: 'Opciones de consulta',
-      consultationCardDescription:
-        'Las citas pueden coordinarse en oficina o de forma remota según sus necesidades.',
-      officeAvailability: 'Consultas presenciales disponibles',
-      remoteAvailability: 'Consultas remotas disponibles',
-      marketCoverage: 'Atención en Sint Maarten para el lanzamiento',
-      quickEmail: '¿Prefiere correo? Escríbanos directamente.',
-    },
-    contactMethods: {
-      phone: 'Teléfono',
-      email: 'Correo',
-      office: 'Oficina',
-      hours: 'Horario',
-      phoneDescription: 'Número de lanzamiento por añadir',
-      emailDescription: 'Envíenos un mensaje en cualquier momento',
-      officeDescription: 'Dirección final por añadir',
-      hoursDescription: 'Consultas con cita previa',
-    },
-    ctaSection: {
-      title: '¿Listo para conversar sobre sus necesidades?',
-      description:
-        'Reserve una consulta para hablar de su situación, sus prioridades y el apoyo que tenga más sentido para usted.',
-    },
-    servicesSection: {
-      eyebrow: 'Qué Hacemos',
-      title: 'Apoyo profesional para necesidades contables del día a día',
-      description:
-        'La lista inicial de servicios está preparada y sigue siendo fácil de ajustar mientras se confirman los detalles finales del lanzamiento.',
-    },
-    testimonialsSection: {
-      eyebrow: 'Experiencia del Cliente',
-      title: 'Esta sección está lista para testimonios finales',
-      description:
-        'Hemos mantenido la estructura de testimonios sin inventar resultados ni afirmaciones de clientes antes del lanzamiento.',
-      placeholderBadge: 'Reemplazar antes de publicar',
+      consultation: 'Reservar una Consulta',
+      theme: 'Tema',
+      language: 'Idioma',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
     },
     footer: {
       quickLinks: 'Enlaces',
       services: 'Servicios',
       contact: 'Contacto',
-      markets: 'Mercado Inicial',
-      consultations: 'Consultas',
-      languages: 'Idiomas',
       rights: 'Todos los derechos reservados.',
-      founder: 'Fundado por',
-      temporaryNote: 'Aún hay marcadores temporales para teléfono, dirección, testimonios y redes sociales.',
+      founderLabel: 'Fundado por',
     },
-    brand: {
-      founderTitle: 'Contador y Fundador',
-      experienceLabel: 'Años de experiencia',
-      marketLabel: 'Mercado inicial',
-      languageLabel: 'Idiomas',
-      consultationLabel: 'Consultas',
-      portraitLabel: 'Imagen temporal del fundador',
-      temporaryBrandLabel: 'Marca temporal',
+    business: {
+      ...baseBusiness,
+      founderPlaceholderAlt: "Marcador temporal del retrato de D'Arcy Duffis Duke",
     },
-    estimator: {
-      title: 'Guía de Consulta',
-      reset: 'Reiniciar',
-      servicesPrompt: 'Seleccione el apoyo que podría necesitar:',
-      sizePrompt: 'Seleccione el perfil que mejor le representa:',
-      resultTitle: 'Alcance sugerido para la consulta',
-      hoursLabel: 'Esfuerzo mensual estimado',
-      frequencyLabel: 'Frecuencia sugerida',
-      servicesLabel: 'Servicios seleccionados',
-      note: 'Esto solo sirve como guía inicial. El alcance final se confirma durante la consulta.',
-      sizeOptions: {
-        solo: 'Persona / Independiente',
-        small: 'Empresa pequeña (1-10)',
-        medium: 'Empresa en crecimiento (11-50)',
-        large: 'Operación más grande (50+)',
-      },
-      scopeLabels: {
-        Light: 'Ligero',
-        Standard: 'Estándar',
-        Comprehensive: 'Integral',
-      },
-      frequencyLabels: {
-        Monthly: 'Mensual',
-        'Bi-weekly': 'Quincenal',
-        Weekly: 'Semanal',
-      },
+    hero: {
+      eyebrow: 'Apoyo contable en Sint Maarten',
+      title: 'Claridad financiera para tu próximo paso.',
+      description:
+        'Apoyo contable práctico para personas y empresas, en la oficina o de forma remota.',
+      primaryCta: 'Reservar una Consulta',
+      secondaryCta: 'Escribir por WhatsApp',
+      helperTitle: 'Asistente de Consulta',
+      helperPrompt: 'Selecciona el apoyo que puedas necesitar:',
+      helperClientPrompt: 'Selecciona el perfil del cliente que mejor aplica:',
+      helperReset: 'Reiniciar',
+      helperContinue: 'Reservar una Consulta',
+      helperNote:
+        'La preferencia de cita puede solicitarse ahora y confirmarse después de revisar tu formulario.',
+      helperProfiles: [
+        { id: 'individual-solo', label: 'Individual / Independiente' },
+        { id: 'small-business', label: 'Pequeña Empresa (1-10)' },
+        { id: 'growing-business', label: 'Empresa en Crecimiento (11-50)' },
+        { id: 'large-operation', label: 'Operación Más Grande (50+)' },
+      ],
     },
-    theme: {
-      toggle: 'Cambiar tema',
-      light: 'Claro',
-      dark: 'Oscuro',
-      system: 'Sistema',
+    home: {
+      servicesEyebrow: 'Servicios',
+      servicesTitle: 'Apoyo contable adaptado a la forma en que operas.',
+      servicesDescription:
+        'Desde la contabilidad diaria hasta las declaraciones fiscales y la asesoría financiera, Caribbean Premier te ayuda a mantenerte organizado, en cumplimiento y preparado.',
+      servicesCta: 'Ver Todos los Servicios',
+      whyEyebrow: '¿Por qué elegir Caribbean Premier?',
+      whyTitle: 'Apoyo confiable centrado en tu negocio.',
+      whyDescription:
+        'Combinamos experiencia contable práctica con un servicio personalizado y atento para clientes que necesitan respaldo financiero confiable.',
+      founderEyebrow: 'Sobre Caribbean Premier',
+      founderTitle: 'Apoyo profesional guiado por experiencia y atención.',
+      founderBody: [
+        'Con más de 7 años de experiencia profesional en contabilidad y gestión financiera, D’Arcy Duffis Duke fundó Caribbean Premier A.P.S. para ofrecer a las empresas servicios confiables de teneduría de libros, contabilidad, nómina, cumplimiento fiscal y asesoría financiera.',
+        'Caribbean Premier está comprometida a ayudar a emprendedores y empresas establecidas a mantener registros financieros precisos, cumplir con las regulaciones locales y tomar decisiones empresariales informadas mediante un servicio profesional y personalizado.',
+        'Los servicios están disponibles en inglés y español.',
+      ],
+      aboutLogoLabel: 'Logotipo principal aprobado',
+      testimonialsEyebrow: 'Testimonios',
+      testimonialsTitle: 'La confianza de dueños de negocios en distintos sectores.',
+      testimonialsDescription:
+        'Estos comentarios aprobados reflejan el profesionalismo, la constancia y el apoyo práctico que Caribbean Premier aporta a cada relación.',
+      ctaTitle: '¿Listo para conversar sobre tus necesidades contables?',
+      ctaDescription:
+        'Utiliza el formulario de consulta o escríbenos por WhatsApp y te responderemos para confirmar el mejor próximo paso.',
     },
-    languageSwitcher: {
-      label: 'Idioma',
-      locales: {
-        en: 'English',
-        es: 'Español',
+    about: {
+      meta: {
+        title: 'Nosotros',
+        description:
+          'Conoce a Caribbean Premier Accounting & Professional Services y a su fundadora D’Arcy Duffis Duke.',
       },
+      heroEyebrow: 'Nosotros',
+      heroTitle: 'Apoyo contable con experiencia para empresas en crecimiento.',
+      heroDescription:
+        'Caribbean Premier ofrece apoyo contable y de cumplimiento bilingüe con un enfoque práctico y personalizado.',
+      body: [
+        'Con más de 7 años de experiencia profesional en contabilidad y gestión financiera, D’Arcy Duffis Duke fundó Caribbean Premier A.P.S. para ofrecer a las empresas servicios confiables de teneduría de libros, contabilidad, nómina, cumplimiento fiscal y asesoría financiera.',
+        'Caribbean Premier está comprometida a ayudar a emprendedores y empresas establecidas a mantener registros financieros precisos, cumplir con las regulaciones locales y tomar decisiones empresariales informadas mediante un servicio profesional y personalizado.',
+        'Los servicios están disponibles en inglés y español.',
+      ],
+      founderCardTitle: 'D’Arcy Duffis Duke',
+      founderCardDescription: 'Contadora y Fundadora',
+    },
+    servicesPage: {
+      meta: {
+        title: 'Servicios',
+        description:
+          'Explora los servicios de contabilidad, nómina, cumplimiento fiscal, QuickBooks y asesoría de Caribbean Premier.',
+      },
+      heroEyebrow: 'Servicios',
+      heroTitle: 'Servicios profesionales para cada etapa del negocio.',
+      heroDescription:
+        'Consulta la línea completa de servicios en el orden aprobado, desde la contabilidad mensual y la nómina hasta la declaración de utilidades y el registro empresarial.',
+      cardCta: 'Iniciar una Consulta',
+    },
+    contactPage: {
+      meta: {
+        title: 'Contacto',
+        description:
+          'Contacta a Caribbean Premier por formulario de consulta, WhatsApp, teléfono o correo electrónico.',
+      },
+      heroEyebrow: 'Contacto',
+      heroTitle: 'Conversemos sobre el apoyo que necesitas.',
+      heroDescription:
+        'El formulario de consulta es la vía principal de contacto y WhatsApp está disponible para seguimiento rápido y contacto directo.',
+      reachOutTitle: 'Contacta a Caribbean Premier',
+      reachOutDescription:
+        'Comparte tus necesidades en el formulario, llama durante el horario de oficina o envía un mensaje por WhatsApp. El formato de consulta puede solicitarse como presencial, remota o sin preferencia.',
+      formTitle: 'Solicitar una Consulta',
+      phoneLabel: 'Teléfono',
+      emailLabel: 'Correo',
+      officeLabel: 'Oficina',
+      hoursLabel: 'Horario',
+      whatsappLabel: 'WhatsApp',
+      qrTitle: 'QR de WhatsApp',
+      qrDescription:
+        'Escanea o descarga este código QR para abrir el mismo enlace de contacto de WhatsApp en otro dispositivo.',
+      qrDownload: 'Descargar Código QR',
     },
     form: {
-      title: 'Solicite una consulta',
-      description:
-        'Comparta un poco de contexto para que podamos responder adecuadamente.',
-      labels: {
-        name: 'Nombre',
-        email: 'Correo',
-        phone: 'Teléfono',
-        service: 'Servicio de interés',
-        appointmentType: 'Preferencia de cita',
-        message: 'Mensaje',
-      },
-      placeholders: {
-        name: 'Su nombre completo',
-        email: 'usted@ejemplo.com',
-        phone: 'Agregue su número si prefiere una llamada',
-        message: 'Cuéntenos sus necesidades, tiempos o preguntas.',
-        service: 'Seleccione un servicio',
-      },
-      appointmentOptions: {
-        office: 'En oficina',
-        remote: 'Remota',
-        noPreference: 'Sin preferencia',
-      },
-      serviceFallback: 'Otro / Aún no estoy seguro',
-      submit: 'Reserve una Consulta',
-      submitting: 'Enviando solicitud...',
-      reset: 'Enviar otra solicitud',
+      name: 'Nombre',
+      email: 'Correo',
+      phone: 'Teléfono',
+      service: 'Servicio Necesario',
+      clientProfile: 'Perfil del Cliente',
+      preference: 'Preferencia de Consulta',
+      message: 'Mensaje',
+      submit: 'Enviar Solicitud de Consulta',
+      submitting: 'Enviando...',
       successTitle: 'Solicitud enviada',
       successMessage:
-        'Gracias por escribirnos. Revisaremos su mensaje y le responderemos pronto.',
-      successCta: 'Enviar Otra Solicitud',
-      errorTitle: 'Revise el formulario',
-      genericError: 'Ocurrió un problema. Inténtelo de nuevo en un momento.',
-      rateLimitError: 'Se enviaron demasiadas solicitudes en poco tiempo. Espere unos minutos e inténtelo nuevamente.',
-      honeypotLabel: 'Deje este campo vacío',
+        'Gracias por comunicarte. Caribbean Premier revisará tu mensaje y se pondrá en contacto para confirmar los próximos pasos.',
+      sendAnother: 'Enviar Otra Solicitud',
+      errorMessage:
+        'Algo salió mal. Inténtalo de nuevo o contáctanos por WhatsApp.',
+      placeholders: {
+        name: 'Tu nombre completo',
+        email: 'tu@correo.com',
+        phone: '+1 721 ...',
+        service: 'Selecciona un servicio',
+        clientProfile: 'Selecciona un perfil',
+        preference: 'Elige una preferencia',
+        message: 'Cuéntanos sobre tu negocio o el apoyo que necesitas.',
+      },
+      otherService: 'Otro / No estoy seguro',
+      preferences: [
+        { value: 'office', label: 'Presencial' },
+        { value: 'remote', label: 'Remota' },
+        { value: 'no-preference', label: 'Sin Preferencia' },
+      ],
+      profiles: [
+        { value: 'individual-solo', label: 'Individual / Independiente' },
+        { value: 'small-business', label: 'Pequeña Empresa (1-10)' },
+        { value: 'growing-business', label: 'Empresa en Crecimiento (11-50)' },
+        { value: 'large-operation', label: 'Operación Más Grande (50+)' },
+      ],
+      helperText:
+        'El tipo de cita se solicita aquí y se confirma después de que Caribbean Premier revise tu consulta.',
     },
-    values: [
+    pageHeroLabels: {
+      brandLogoAlt: 'Logotipo de Caribbean Premier',
+    },
+    whyChoose: [
       {
-        title: 'Comunicación Clara',
+        title: 'Servicio Personalizado',
         description:
-          'Explicaciones directas y pasos prácticos sin hacer que el proceso se sienta abrumador.',
+          'Cada cliente recibe apoyo atento y adaptado a la estructura de su negocio, sus reportes y su forma preferida de trabajar.',
       },
       {
-        title: 'Apoyo Confiable',
+        title: 'Experiencia Profesional',
         description:
-          'Un estándar de servicio profesional y constante para personas y empresas que valoran el seguimiento.',
+          'La experiencia en contabilidad, nómina, impuestos y gestión financiera respalda un servicio práctico y cuidadoso.',
       },
       {
-        title: 'Atención Bilingüe',
+        title: 'Cumplimiento en el que Puedes Confiar',
         description:
-          'Apoyo en inglés y español para que cada cliente se comunique con mayor comodidad y claridad.',
+          'Ayudamos a los clientes a mantenerse organizados con sus declaraciones, registros y reportes para apoyar el cumplimiento continuo.',
       },
       {
-        title: 'Proceso Cuidadoso',
+        title: 'Contabilidad en la Nube',
         description:
-          'Las consultas se basan en entender la situación del cliente antes de recomendar el apoyo adecuado.',
-      },
-    ],
-    howItWorks: [
-      {
-        step: 1,
-        title: 'Primer contacto',
-        description:
-          'Comparta sus necesidades, el contexto de su negocio o sus preguntas mediante el formulario.',
+          'Los flujos de trabajo digitales y las herramientas contables en la nube ayudan a mantener la información accesible, actualizada y más fácil de gestionar.',
       },
       {
-        step: 2,
-        title: 'Planificación de la consulta',
+        title: 'Apoyo Empresarial Integral',
         description:
-          'Revisamos su solicitud y confirmamos si le conviene una reunión presencial o remota.',
+          'Los clientes pueden contar con un solo aliado para contabilidad, nómina, apoyo fiscal, estados financieros, planificación y asistencia con registros.',
       },
       {
-        step: 3,
-        title: 'Apoyo recomendado',
+        title: 'Servicio Bilingüe',
         description:
-          'Recibirá una orientación clara sobre los servicios que mejor responden a su situación actual.',
+          'El apoyo está disponible en inglés y español para facilitar una comunicación más clara y cómoda para más clientes.',
       },
       {
-        step: 4,
-        title: 'Seguimiento continuo',
+        title: 'Tu Éxito es Nuestra Prioridad',
         description:
-          'Si existe un buen encaje, el apoyo continúa con una relación de trabajo organizada y constante.',
+          'El objetivo es brindar apoyo financiero confiable para que los clientes tomen decisiones informadas y avancen con confianza.',
       },
     ],
     services: [
       {
-        id: 'bookkeeping',
-        title: 'Contabilidad General',
-        description:
-          'Apoyo organizado para mantener registros al día y listos para trabajar con mayor tranquilidad.',
+        id: 'bookkeeping-accounting',
         icon: 'book-open',
-        features: [
-          'Organización de transacciones',
-          'Conciliaciones mensuales',
-          'Mantenimiento de registros',
-          'Documentación lista para seguimiento',
-        ],
+        title: 'Teneduría de Libros y Contabilidad',
+        description:
+          'Registro y mantenimiento preciso de transacciones financieras utilizando software contable en la nube como QuickBooks Online. Incluye conciliaciones bancarias, conciliaciones de cuentas y contabilidad mensual.',
       },
       {
-        id: 'tax-preparation',
-        title: 'Apoyo para Preparación de Impuestos',
+        id: 'payroll-administration',
+        icon: 'wallet',
+        title: 'Administración de Nómina',
         description:
-          'Apoyo para declaraciones y documentación sin promocionar un producto digital separado de preparación tributaria.',
-        icon: 'calculator',
-        features: [
-          'Apoyo para impuestos personales',
-          'Apoyo para impuestos empresariales',
-          'Revisión de documentos',
-          'Orientación de preparación',
-        ],
+          'Procesamiento completo de nómina, cálculo de salarios, preparación de recibos de pago, administración de SZV e impuesto sobre salarios y reportes de nómina para asegurar pagos correctos y puntuales.',
       },
       {
-        id: 'payroll-support',
-        title: 'Apoyo de Nómina',
+        id: 'monthly-tax-declarations',
+        icon: 'receipt',
+        title: 'Declaraciones Mensuales de Impuestos',
         description:
-          'Apoyo para coordinar la nómina y ayudar a que los procesos internos sigan un buen ritmo.',
-        icon: 'users',
-        features: [
-          'Apoyo de procesamiento',
-          'Programación de pagos',
-          'Organización de registros',
-          'Apoyo en reportes',
-        ],
+          'Preparación y presentación de declaraciones mensuales de impuestos, incluyendo Turnover Tax (TOT), Wage Tax y declaraciones de SZV, apoyando el cumplimiento de las regulaciones fiscales de Sint Maarten.',
+      },
+      {
+        id: 'profit-tax-filing',
+        icon: 'badge-dollar-sign',
+        title: 'Declaración de Impuesto sobre Utilidades',
+        description:
+          'Preparación y presentación de declaraciones anuales del impuesto sobre utilidades para empresas, manteniendo documentación de respaldo precisa e identificando deducciones disponibles.',
+      },
+      {
+        id: 'tax-assessment-reviews-protests',
+        icon: 'scale',
+        title: 'Revisión y Protesta de Tasaciones Fiscales',
+        description:
+          'Revisión de tasaciones emitidas por la Administración Tributaria, incluyendo identificación de discrepancias, preparación de objeciones (protestas), documentación de respaldo y comunicación con las autoridades correspondientes.',
       },
       {
         id: 'financial-statements',
+        icon: 'file-text',
         title: 'Estados Financieros',
         description:
-          'Reportes claros para entender la situación actual y tomar decisiones con más seguridad.',
-        icon: 'file-text',
-        features: [
-          'Estados de resultados',
-          'Balances generales',
-          'Visibilidad del flujo de caja',
-          'Resúmenes útiles para decisiones',
-        ],
+          'Preparación de estados de resultados, balances generales y anexos de respaldo para gerencia, prestamistas, inversionistas y fines regulatorios.',
       },
       {
-        id: 'business-advisory',
-        title: 'Asesoría Empresarial',
+        id: 'financial-compilations',
+        icon: 'files',
+        title: 'Compilaciones Financieras',
         description:
-          'Orientación financiera práctica para propietarios que desean una conversación más clara sobre planificación.',
+          'Compilación de información financiera en reportes financieros preparados profesionalmente de acuerdo con las normas contables aplicables.',
+      },
+      {
+        id: 'business-advisory-consultancy',
         icon: 'briefcase',
-        features: [
-          'Apoyo en planificación',
-          'Estrategia de organización financiera',
-          'Conversación operativa',
-          'Orientación hacia el crecimiento',
-        ],
+        title: 'Asesoría y Consultoría Empresarial',
+        description:
+          'Orientación sobre crecimiento empresarial, gestión financiera, presupuestos, controles internos, planificación fiscal y toma de decisiones estratégicas.',
       },
       {
-        id: 'administrative-services',
-        title: 'Servicios Administrativos',
+        id: 'business-plans-financial-projections',
+        icon: 'line-chart',
+        title: 'Planes de Negocio y Proyecciones Financieras',
         description:
-          'Apoyo administrativo para mantener documentos clave y procesos de seguimiento en mejor orden.',
-        icon: 'clipboard-list',
-        features: [
-          'Organización documental',
-          'Apoyo de procesos',
-          'Coordinación administrativa',
-          'Preparación de información',
-        ],
+          'Preparación de planes de negocio, proyecciones de flujo de caja, presupuestos y proyecciones financieras para startups, solicitudes de financiamiento, inversionistas y expansión empresarial.',
+      },
+      {
+        id: 'quickbooks-online-setup-support',
+        icon: 'monitor-check',
+        title: 'Configuración y Soporte de QuickBooks Online',
+        description:
+          'Configuración, personalización, migración, capacitación y soporte continuo para QuickBooks Online.',
+      },
+      {
+        id: 'company-formation-business-registration',
+        icon: 'building-2',
+        title: 'Formación de Empresas y Registro Comercial',
+        description:
+          'Asistencia con registro de empresas, inscripción en la Cámara de Comercio, licencias comerciales y documentación relacionada para el inicio de operaciones.',
       },
     ],
     testimonials: [
       {
-        id: 1,
-        name: 'Espacio para testimonio',
-        role: 'Reemplazar antes de publicar',
+        id: 'gas-station-owner',
         content:
-          'Aquí se puede agregar un testimonio real cuando esté aprobado para el lanzamiento. La estructura ya está lista sin inventar afirmaciones.',
-        rating: 5,
-        isPlaceholder: true,
+          '“Para que una organización prospere y crezca, necesita un equipo motivado y dedicado. Caribbean Premier aporta profesionalismo, motivación y trabajo en equipo en todo lo que hace. Estamos orgullosos de tenerles como parte de nuestro éxito.”',
+        attribution: 'Propietario de Gasolinera',
       },
       {
-        id: 2,
-        name: 'Espacio para testimonio',
-        role: 'Reemplazar antes de publicar',
+        id: 'waste-management-owner',
         content:
-          'Este espacio queda reservado para una opinión final aprobada que represente la marca de forma responsable.',
-        rating: 5,
-        isPlaceholder: true,
+          '“Trabajar con Caribbean Premier A.P.S. ha sido una excelente experiencia. Su equipo es altamente profesional, entrega trabajo de calidad a tiempo de forma constante y ha sido un aliado valioso para nuestra empresa de manejo de residuos. ¡Sigan con el excelente trabajo!”',
+        attribution: 'Propietario de Empresa de Manejo de Residuos',
       },
       {
-        id: 3,
-        name: 'Espacio para testimonio',
-        role: 'Reemplazar antes de publicar',
+        id: 'boutique-store-team',
         content:
-          'El diseño está preparado para el lanzamiento, pero la voz final del cliente debe añadirse antes de publicar el sitio.',
-        rating: 5,
-        isPlaceholder: true,
-      },
-    ],
-    heroSteps: [
-      {
-        id: 'intro',
-        title: 'Caribbean Premier',
-        subtitle: 'Servicios Contables y Profesionales',
-        description:
-          'Apoyo contable para personas y empresas en Sint Maarten, con una experiencia de consulta profesional y tranquila.',
+          '“El equipo de Caribbean Premier A.P.S. brinda servicios contables excepcionales. Son eficientes, profesionales, conocedores y siempre amables. Hemos sido clientes por más de un año y seguimos impresionados con la manera en que gestionan nuestras cuentas. Su dedicación y experiencia nos dan total confianza en nuestras operaciones financieras.”',
+        attribution: 'Equipo de Boutique',
       },
       {
-        id: 'organization',
-        title: 'Manténgase organizado',
-        subtitle: 'Apoyo para dar claridad a registros, preguntas y próximos pasos.',
-        description:
-          'Desde contabilidad general hasta apoyo administrativo, el enfoque es ayudarle a avanzar con estructura.',
+        id: 'architectural-construction-owner',
+        content:
+          '“Desde que cambié a Caribbean Premier A.P.S., el nivel de servicio que he recibido ha superado mis expectativas. Su equipo brinda asesoría financiera valiosa y orientación práctica que me ha ayudado a tomar mejores decisiones empresariales. Recomiendo ampliamente sus servicios.”',
+        attribution: 'Propietario de Negocio de Arquitectura y Construcción',
       },
       {
-        id: 'tax',
-        title: 'Planifique con confianza',
-        subtitle: 'Apoyo profesional para preparación, cumplimiento y reportes.',
-        description:
-          'Los clientes pueden solicitar ayuda para preparación tributaria, estados financieros y conversaciones de asesoría.',
-      },
-      {
-        id: 'cta',
-        title: 'Reserve una consulta',
-        subtitle: 'En oficina o de forma remota.',
-        description:
-          'Use el formulario para solicitar una consulta y explicar el tipo de apoyo que necesita.',
+        id: 'satisfied-client',
+        content:
+          '“Estoy extremadamente satisfecho con los servicios brindados por Caribbean Premier A.P.S. Mis impuestos fueron preparados y presentados con prontitud, y todo el proceso fue manejado con profesionalismo, cortesía y eficiencia. Recomiendo con total confianza a Caribbean Premier para todas mis necesidades contables y fiscales.”',
+        attribution: 'Cliente Satisfecho',
       },
     ],
   },
 }
 
-export function isLocale(value: string): value is Locale {
-  return locales.includes(value as Locale)
-}
-
-export function withLocale(locale: Locale, path = '/') {
-  const normalized = path === '/' ? '' : path
-  return `/${locale}${normalized}`
-}
-
-export function stripLocaleFromPath(pathname: string) {
-  const segments = pathname.split('/')
-  const maybeLocale = segments[1]
-
-  if (isLocale(maybeLocale)) {
-    const remainder = segments.slice(2).join('/')
-    return remainder ? `/${remainder}` : '/'
-  }
-
-  return pathname || '/'
-}
-
-export function getSiteContent(locale: Locale): SiteContent {
-  return {
-    locale,
-    ...localizedContent[locale],
-  }
-}
-
-export function getContactValue(type: 'phone' | 'officeAddress' | 'whatsapp'): string | null {
-  const value = businessConfig.contact[type]
-  return value.trim() ? value : null
-}
-
-export function buildMetadata(locale: Locale, page: 'home' | 'about' | 'services' | 'contact'): Metadata {
-  const content = getSiteContent(locale)
-  const titleMap = {
-    home: content.metadata.homeTitle,
-    about: content.metadata.aboutTitle,
-    services: content.metadata.servicesTitle,
-    contact: content.metadata.contactTitle,
-  }
-  const descriptionMap = {
-    home: content.metadata.homeDescription,
-    about: content.metadata.aboutDescription,
-    services: content.metadata.servicesDescription,
-    contact: content.metadata.contactDescription,
-  }
-
-  return {
-    title: titleMap[page],
-    description: descriptionMap[page],
-    alternates: {
-      canonical: withLocale(locale, page === 'home' ? '/' : `/${page}`),
-      languages: {
-        en: withLocale('en', page === 'home' ? '/' : `/${page}`),
-        es: withLocale('es', page === 'home' ? '/' : `/${page}`),
-      },
-    },
-    openGraph: {
-      title: `${titleMap[page]} | ${businessConfig.shortName}`,
-      description: descriptionMap[page],
-      siteName: businessConfig.shortName,
-      locale: locale === 'es' ? 'es_SX' : 'en_SX',
-      type: 'website',
-    },
-  }
+export function getSiteContent(locale: Locale) {
+  return content[locale]
 }

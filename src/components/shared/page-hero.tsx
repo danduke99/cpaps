@@ -1,13 +1,16 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import type { Locale } from '@/src/lib/i18n'
 
 interface PageHeroProps {
   title: string
   subtitle?: string
   description?: string
   className?: string
+  locale: Locale
 }
 
 export function PageHero({
@@ -19,51 +22,46 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100 py-20 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 lg:py-28',
+        'relative overflow-hidden border-b border-slate-200 py-20 text-slate-950 dark:border-white/10 dark:bg-slate-950 dark:text-white lg:py-24',
         className
       )}
     >
-      {/* Background decoration */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-bg.jpg"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(58,134,255,0.18),transparent_35%),radial-gradient(circle_at_80%_30%,rgba(0,245,212,0.14),transparent_24%),linear-gradient(112deg,rgba(249,251,255,0.9),rgba(235,242,255,0.84),rgba(246,248,255,0.92))] dark:bg-gradient-to-br dark:from-slate-950/92 dark:via-[#122244]/88 dark:to-[#081126]/92" />
+      </div>
+
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-1/4 -top-1/4 h-96 w-96 rounded-full bg-brand-teal/10 blur-3xl" />
-        <div className="absolute -bottom-1/4 -left-1/4 h-96 w-96 rounded-full bg-accent-purple/10 blur-3xl" />
+        <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-brand-teal/18 blur-3xl dark:bg-brand-teal/15" />
+        <div className="absolute -right-10 bottom-0 h-80 w-80 rounded-full bg-accent-purple/14 blur-3xl dark:bg-accent-purple/18" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
+          transition={{ duration: 0.55 }}
+          className="mx-auto max-w-3xl text-center"
         >
-          {subtitle && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-4 text-sm font-medium uppercase tracking-wider text-accent-purple"
-            >
+          {subtitle ? (
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-brand-deep-teal dark:text-brand-teal">
               {subtitle}
-            </motion.p>
-          )}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-          >
+            </p>
+          ) : null}
+          <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             {title}
-          </motion.h1>
-          {description && (
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"
-            >
+          </h1>
+          {description ? (
+            <p className="mt-6 text-lg leading-8 text-slate-600 dark:text-white/74">
               {description}
-            </motion.p>
-          )}
+            </p>
+          ) : null}
         </motion.div>
       </div>
     </section>

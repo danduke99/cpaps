@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
-import { businessConfig, getSiteContent } from '@/src/lib/site-content'
+import { getSiteContent } from '@/src/lib/site-content'
 import './globals.css'
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -19,18 +19,28 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+const defaultContent = getSiteContent('en')
+
 export const metadata: Metadata = {
   title: {
-    default: `${businessConfig.shortName} | Accounting & Professional Services`,
-    template: `%s | ${businessConfig.shortName}`,
+    default: defaultContent.metadata.defaultTitle,
+    template: defaultContent.metadata.titleTemplate,
   },
-  description: getSiteContent('en').metadata.siteDescription,
-  keywords: getSiteContent('en').metadata.keywords,
-  authors: [{ name: businessConfig.founder.name }],
+  description: defaultContent.metadata.description,
+  keywords: [
+    'accounting',
+    'bookkeeping',
+    'tax compliance',
+    'payroll',
+    'business advisory',
+    'QuickBooks Online',
+    'Sint Maarten accounting',
+  ],
+  authors: [{ name: defaultContent.business.founderName }],
   openGraph: {
     type: 'website',
-    locale: 'en_SX',
-    siteName: businessConfig.shortName,
+    locale: 'en_US',
+    siteName: defaultContent.business.shortName,
   },
 }
 

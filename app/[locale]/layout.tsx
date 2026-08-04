@@ -1,20 +1,16 @@
+import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
-import {
-  getSiteContent,
-  isLocale,
-  locales,
-  type Locale,
-} from '@/src/lib/site-content'
+import { isLocale, type Locale } from '@/src/lib/i18n'
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }))
+  return [{ locale: 'en' }, { locale: 'es' }]
 }
 
 export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: React.ReactNode
+  children: ReactNode
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
@@ -23,12 +19,5 @@ export default async function LocaleLayout({
     notFound()
   }
 
-  const content = getSiteContent(locale as Locale)
-
-  return (
-    <div lang={locale} data-locale={locale}>
-      {children}
-      <span className="sr-only">{content.metadata.siteTitle}</span>
-    </div>
-  )
+  return <div data-locale={locale as Locale}>{children}</div>
 }

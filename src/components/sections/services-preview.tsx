@@ -6,67 +6,58 @@ import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionContainer } from '@/src/components/shared/section-container'
 import { ServiceCard } from '@/src/components/shared/service-card'
-import { type Locale, type SiteContent, withLocale } from '@/src/lib/site-content'
+import { getSiteContent } from '@/src/lib/site-content'
+import { withLocale, type Locale } from '@/src/lib/i18n'
 
-interface ServicesPreviewProps {
-  locale: Locale
-  content: SiteContent
-}
-
-export function ServicesPreview({ locale, content }: ServicesPreviewProps) {
+export function ServicesPreview({ locale }: { locale: Locale }) {
+  const content = getSiteContent(locale)
   const previewServices = content.services.slice(0, 3)
 
   return (
-    <SectionContainer className="bg-muted/30 dark:bg-slate-950/50">
+    <SectionContainer>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mb-12 text-center"
+        transition={{ duration: 0.55 }}
+        className="mx-auto max-w-3xl text-center"
       >
-        <p className="mb-4 text-sm font-medium uppercase tracking-wider text-accent-purple">
-          {content.servicesSection.eyebrow}
+        <p className="text-sm font-semibold uppercase tracking-[0.28em] text-brand-teal">
+          {content.home.servicesEyebrow}
         </p>
-        <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          {content.servicesSection.title}
+        <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          {content.home.servicesTitle}
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          {content.servicesSection.description}
+        <p className="mt-5 text-lg leading-8 text-muted-foreground">
+          {content.home.servicesDescription}
         </p>
       </motion.div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {previewServices.map((service, index) => (
           <ServiceCard
             key={service.id}
-            service={service}
             locale={locale}
-            ctaLabel={content.ctas.primary}
+            service={service}
+            ctaLabel={content.servicesPage.cardCta}
             index={index}
           />
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="mt-12 text-center"
-      >
+      <div className="mt-12 text-center">
         <Button
           asChild
           size="lg"
           variant="outline"
-          className="group border-accent-purple text-accent-purple hover:bg-accent-purple hover:text-white"
+          className="rounded-full border-accent-purple/40 bg-background text-foreground hover:bg-accent-purple hover:text-white"
         >
           <Link href={withLocale(locale, '/services')}>
-            {content.ctas.viewAllServices}
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            {content.home.servicesCta}
+            <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
-      </motion.div>
+      </div>
     </SectionContainer>
   )
 }

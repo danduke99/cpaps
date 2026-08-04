@@ -1,12 +1,12 @@
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
-import nextTypeScript from 'eslint-config-next/typescript'
+import nextTypescript from 'eslint-config-next/typescript'
 
-const eslintConfig = [
+const config = [
   ...nextCoreWebVitals,
-  ...nextTypeScript,
+  ...nextTypescript,
   {
-    ignores: ['.next/**', 'out/**', 'build/**'],
+    ignores: ['screenshots/**'],
   },
 ]
 
-export default eslintConfig
+export default config

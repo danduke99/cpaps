@@ -2,93 +2,68 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight, Mail, MessageCircle } from 'lucide-react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import {
-  businessConfig,
-  getContactValue,
-  type Locale,
-  type SiteContent,
-  withLocale,
-} from '@/src/lib/site-content'
+import { getSiteContent } from '@/src/lib/site-content'
+import { withLocale, type Locale } from '@/src/lib/i18n'
 
-interface ContactCTAProps {
-  locale: Locale
-  content: SiteContent
-}
-
-export function ContactCTA({ locale, content }: ContactCTAProps) {
-  const whatsapp = getContactValue('whatsapp')
+export function ContactCTA({ locale }: { locale: Locale }) {
+  const content = getSiteContent(locale)
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-brand-teal/5 to-accent-purple/10 py-20 dark:from-slate-950 dark:via-slate-900 dark:to-brand-teal/10 lg:py-28">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-accent-purple/20 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-brand-teal/20 blur-3xl" />
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,rgba(248,250,255,1),rgba(236,243,255,0.98))] py-20 text-slate-950 dark:bg-[linear-gradient(180deg,rgba(5,13,34,0.98),rgba(10,20,45,0.96))] dark:text-white">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-10 top-0 h-72 w-72 rounded-full bg-brand-teal/16 blur-3xl dark:bg-brand-teal/12" />
+        <div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-accent-purple/14 blur-3xl dark:bg-accent-purple/18" />
       </div>
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55 }}
         >
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {content.ctaSection.title}
+          <h2 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+            {content.home.ctaTitle}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            {content.ctaSection.description}
+          <p className="mt-5 text-lg leading-8 text-slate-600 dark:text-white/74">
+            {content.home.ctaDescription}
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <Button
             asChild
             size="lg"
-            className="group bg-accent-purple px-8 text-white hover:bg-accent-purple-deep"
+            className="rounded-full bg-linear-to-r from-accent-purple to-[#8b4df6] px-7 text-white hover:from-[#8b4df6] hover:to-accent-purple-deep"
           >
             <Link href={withLocale(locale, '/contact')}>
-              {content.ctas.primary}
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {content.hero.primaryCta}
+              <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          {whatsapp ? (
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="group border-brand-deep-teal text-brand-deep-teal hover:bg-brand-teal/10"
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="rounded-full border-slate-300 bg-white/80 px-7 text-slate-900 shadow-sm hover:bg-white hover:text-slate-950 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <a
+              href={content.business.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <a
-                href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="mr-2 h-4 w-4" />
-                {content.ctas.secondaryWhatsapp}
-              </a>
-            </Button>
-          ) : (
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="group border-brand-deep-teal text-brand-deep-teal hover:bg-brand-teal/10"
-            >
-              <a href={`mailto:${businessConfig.contact.email}`}>
-                <Mail className="mr-2 h-4 w-4" />
-                {content.ctas.secondaryEmail}
-              </a>
-            </Button>
-          )}
+              <MessageCircle className="mr-2 h-4 w-4" />
+              {content.hero.secondaryCta}
+            </a>
+          </Button>
         </motion.div>
       </div>
     </section>

@@ -4,26 +4,36 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
+  BadgeDollarSign,
   BookOpen,
   Briefcase,
-  Calculator,
-  ClipboardList,
+  Building2,
   FileText,
-  Users,
+  Files,
+  LineChart,
+  MonitorCheck,
+  Receipt,
+  Scale,
+  Wallet,
 } from 'lucide-react'
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import type { Locale, Service } from '@/src/lib/site-content'
-import { withLocale } from '@/src/lib/site-content'
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
+import type { Service } from '@/src/lib/site-content'
+import { withLocale, type Locale } from '@/src/lib/i18n'
 
 const serviceIcons = {
+  'badge-dollar-sign': BadgeDollarSign,
   'book-open': BookOpen,
-  calculator: Calculator,
-  users: Users,
-  'file-text': FileText,
   briefcase: Briefcase,
-  'clipboard-list': ClipboardList,
-}
+  'building-2': Building2,
+  'file-text': FileText,
+  files: Files,
+  'line-chart': LineChart,
+  'monitor-check': MonitorCheck,
+  receipt: Receipt,
+  scale: Scale,
+  wallet: Wallet,
+} as const
 
 interface ServiceCardProps {
   service: Service
@@ -32,48 +42,47 @@ interface ServiceCardProps {
   index?: number
 }
 
-export function ServiceCard({ service, locale, ctaLabel, index = 0 }: ServiceCardProps) {
+export function ServiceCard({
+  service,
+  locale,
+  ctaLabel,
+  index = 0,
+}: ServiceCardProps) {
   const Icon = serviceIcons[service.icon]
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
     >
       <Card
         id={service.id}
-        className="group h-full transition-all duration-300 hover:border-accent-purple/50 hover:shadow-lg hover:shadow-accent-purple/5 dark:bg-slate-900/50"
+        className="group flex h-full flex-col border-border/70 bg-background/92 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent-purple/40 hover:shadow-xl hover:shadow-accent-purple/8 dark:bg-slate-900/70"
       >
-        <CardHeader>
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-teal/20 to-accent-purple/20 text-accent-purple transition-all duration-300 group-hover:from-accent-purple group-hover:to-accent-purple-deep group-hover:text-white">
+        <CardHeader className="pb-4">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-teal/20 to-accent-purple/20 text-accent-purple">
             <Icon className="h-6 w-6" />
           </div>
-          <h3 className="font-serif text-xl font-semibold text-foreground">
+          <h3 className="font-serif text-2xl font-semibold leading-tight text-foreground">
             {service.title}
           </h3>
         </CardHeader>
         <CardContent className="flex-1">
-          <p className="mb-4 text-muted-foreground">{service.description}</p>
-          <ul className="space-y-2">
-            {service.features.map((feature, i) => (
-              <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-purple" />
-                {feature}
-              </li>
-            ))}
-          </ul>
+          <p className="text-base leading-8 text-muted-foreground">
+            {service.description}
+          </p>
         </CardContent>
         <CardFooter>
           <Button
             asChild
             variant="ghost"
-            className="group/btn p-0 text-accent-purple hover:bg-transparent hover:text-accent-purple-deep"
+            className="px-0 text-accent-purple hover:bg-transparent hover:text-accent-purple-deep"
           >
-            <Link href={withLocale(locale, '/contact')}>
+            <Link href={`${withLocale(locale, '/contact')}?service=${service.id}`}>
               {ctaLabel}
-              <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+              <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </CardFooter>

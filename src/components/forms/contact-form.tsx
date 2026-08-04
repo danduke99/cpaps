@@ -2,10 +2,9 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Loader2, CheckCircle, AlertCircle } from 'lucide-react'
+import { AlertCircle, CheckCircle, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -14,58 +13,54 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { type Locale, type SiteContent } from '@/src/lib/site-content'
+import { Textarea } from '@/components/ui/textarea'
+import { getSiteContent } from '@/src/lib/site-content'
+import type { Locale } from '@/src/lib/i18n'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
-type FieldName =
-  | 'name'
-  | 'email'
-  | 'phone'
-  | 'service'
-  | 'appointmentType'
-  | 'message'
-
-interface ApiErrorResponse {
-  error?: string
-  fieldErrors?: Partial<Record<FieldName, string>>
-}
-
-interface ContactFormProps {
+export function ContactForm({
+  locale,
+  initialService = '',
+  initialProfile = '',
+}: {
   locale: Locale
-  content: SiteContent
-}
-
-export function ContactForm({ locale, content }: ContactFormProps) {
+  initialService?: string
+  initialProfile?: string
+}) {
+  const content = getSiteContent(locale)
   const [status, setStatus] = useState<FormStatus>('idle')
-  const [errorMessage, setErrorMessage] = useState('')
-  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldName, string>>>({})
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
-    service: '',
-    appointmentType: '',
+    service: initialService,
+    clientProfile: initialProfile,
+    consultationPreference: '',
     message: '',
-    companyWebsite: '',
-  })
-  const [submittedAt] = useState(() => Date.now())
+    website: '',
+  }))
 
-  function updateField<K extends keyof typeof formData>(field: K, value: (typeof formData)[K]) {
+  const updateField = (field: keyof typeof formData, value: string) => {
     setFormData((current) => ({ ...current, [field]: value }))
-    if (field in fieldErrors) {
-      setFieldErrors((current) => ({ ...current, [field]: undefined }))
-    }
-    if (errorMessage) {
-      setErrorMessage('')
-    }
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
+  const resetForm = () => {
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      service: '',
+      clientProfile: '',
+      consultationPreference: '',
+      message: '',
+      website: '',
+    })
+  }
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
     setStatus('submitting')
-    setErrorMessage('')
-    setFieldErrors({})
 
     try {
       const response = await fetch('/api/contact', {
@@ -74,128 +69,105 @@ export function ContactForm({ locale, content }: ContactFormProps) {
         body: JSON.stringify({
           ...formData,
           locale,
-          submittedAt,
         }),
       })
 
-      const payload = (await response.json().catch(() => ({}))) as ApiErrorResponse
-
       if (!response.ok) {
-        setFieldErrors(payload.fieldErrors || {})
-        setErrorMessage(
-          payload.error ||
-            (response.status === 429
-              ? content.form.rateLimitError
-              : content.form.genericError)
-        )
-        setStatus('error')
-        return
+        throw new Error('Failed to submit form')
       }
 
+      resetForm()
       setStatus('success')
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
-        appointmentType: '',
-        message: '',
-        companyWebsite: '',
-      })
-      setFieldErrors({})
-      setErrorMessage('')
     } catch {
       setStatus('error')
-      setErrorMessage(content.form.genericError)
     }
   }
 
   if (status === 'success') {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center justify-center rounded-2xl border border-brand-teal/30 bg-brand-teal/5 p-8 text-center"
+        className="rounded-[28px] border border-brand-teal/25 bg-brand-teal/8 p-8 text-center"
       >
-        <CheckCircle className="mb-4 h-16 w-16 text-brand-teal" />
-        <h3 className="font-serif text-2xl font-bold text-foreground">
+        <CheckCircle className="mx-auto h-14 w-14 text-brand-teal" />
+        <h3 className="mt-5 font-serif text-3xl font-semibold text-foreground">
           {content.form.successTitle}
         </h3>
-        <p className="mt-2 text-muted-foreground">{content.form.successMessage}</p>
+        <p className="mt-3 text-base leading-8 text-muted-foreground">
+          {content.form.successMessage}
+        </p>
         <Button
-          onClick={() => setStatus('idle')}
+          type="button"
           variant="outline"
           className="mt-6"
+          onClick={() => setStatus('idle')}
         >
-          {content.form.successCta}
+          {content.form.sendAnother}
         </Button>
       </motion.div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      <div className="hidden" aria-hidden="true">
-        <Label htmlFor="companyWebsite">{content.form.honeypotLabel}</Label>
-        <Input
-          id="companyWebsite"
-          tabIndex={-1}
-          autoComplete="off"
-          value={formData.companyWebsite}
-          onChange={(e) => updateField('companyWebsite', e.target.value)}
-        />
-      </div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={(event) => updateField('website', event.target.value)}
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="name">{content.form.labels.name} *</Label>
+          <Label htmlFor="name">{content.form.name}</Label>
           <Input
             id="name"
-            value={formData.name}
-            onChange={(e) => updateField('name', e.target.value)}
-            placeholder={content.form.placeholders.name}
-            aria-invalid={Boolean(fieldErrors.name)}
+            required
             disabled={status === 'submitting'}
+            value={formData.name}
+            placeholder={content.form.placeholders.name}
+            onChange={(event) => updateField('name', event.target.value)}
           />
-          {fieldErrors.name ? <p className="text-sm text-destructive">{fieldErrors.name}</p> : null}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">{content.form.labels.email} *</Label>
+          <Label htmlFor="email">{content.form.email}</Label>
           <Input
             id="email"
             type="email"
-            value={formData.email}
-            onChange={(e) => updateField('email', e.target.value)}
-            placeholder={content.form.placeholders.email}
-            aria-invalid={Boolean(fieldErrors.email)}
+            required
             disabled={status === 'submitting'}
+            value={formData.email}
+            placeholder={content.form.placeholders.email}
+            onChange={(event) => updateField('email', event.target.value)}
           />
-          {fieldErrors.email ? <p className="text-sm text-destructive">{fieldErrors.email}</p> : null}
         </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="phone">{content.form.labels.phone}</Label>
+          <Label htmlFor="phone">{content.form.phone}</Label>
           <Input
             id="phone"
             type="tel"
-            value={formData.phone}
-            onChange={(e) => updateField('phone', e.target.value)}
-            placeholder={content.form.placeholders.phone}
-            aria-invalid={Boolean(fieldErrors.phone)}
             disabled={status === 'submitting'}
+            value={formData.phone}
+            placeholder={content.form.placeholders.phone}
+            onChange={(event) => updateField('phone', event.target.value)}
           />
-          {fieldErrors.phone ? <p className="text-sm text-destructive">{fieldErrors.phone}</p> : null}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="service">{content.form.labels.service}</Label>
+          <Label htmlFor="service">{content.form.service}</Label>
           <Select
             value={formData.service}
             onValueChange={(value) => updateField('service', value)}
             disabled={status === 'submitting'}
           >
-            <SelectTrigger id="service" aria-invalid={Boolean(fieldErrors.service)}>
+            <SelectTrigger id="service">
               <SelectValue placeholder={content.form.placeholders.service} />
             </SelectTrigger>
             <SelectContent>
@@ -204,63 +176,74 @@ export function ContactForm({ locale, content }: ContactFormProps) {
                   {service.title}
                 </SelectItem>
               ))}
-              <SelectItem value="other">{content.form.serviceFallback}</SelectItem>
+              <SelectItem value="other">{content.form.otherService}</SelectItem>
             </SelectContent>
           </Select>
-          {fieldErrors.service ? <p className="text-sm text-destructive">{fieldErrors.service}</p> : null}
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="client-profile">{content.form.clientProfile}</Label>
+          <Select
+            value={formData.clientProfile}
+            onValueChange={(value) => updateField('clientProfile', value)}
+            disabled={status === 'submitting'}
+          >
+            <SelectTrigger id="client-profile">
+              <SelectValue placeholder={content.form.placeholders.clientProfile} />
+            </SelectTrigger>
+            <SelectContent>
+              {content.form.profiles.map((profile) => (
+                <SelectItem key={profile.value} value={profile.value}>
+                  {profile.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="consultation-preference">{content.form.preference}</Label>
+          <Select
+            value={formData.consultationPreference}
+            onValueChange={(value) => updateField('consultationPreference', value)}
+            disabled={status === 'submitting'}
+          >
+            <SelectTrigger id="consultation-preference">
+              <SelectValue placeholder={content.form.placeholders.preference} />
+            </SelectTrigger>
+            <SelectContent>
+              {content.form.preferences.map((preference) => (
+                <SelectItem key={preference.value} value={preference.value}>
+                  {preference.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="appointmentType">{content.form.labels.appointmentType} *</Label>
-        <Select
-          value={formData.appointmentType}
-          onValueChange={(value) => updateField('appointmentType', value)}
-          disabled={status === 'submitting'}
-        >
-          <SelectTrigger id="appointmentType" aria-invalid={Boolean(fieldErrors.appointmentType)}>
-            <SelectValue placeholder={content.form.labels.appointmentType} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="office">{content.form.appointmentOptions.office}</SelectItem>
-            <SelectItem value="remote">{content.form.appointmentOptions.remote}</SelectItem>
-            <SelectItem value="no-preference">
-              {content.form.appointmentOptions.noPreference}
-            </SelectItem>
-          </SelectContent>
-        </Select>
-        {fieldErrors.appointmentType ? (
-          <p className="text-sm text-destructive">{fieldErrors.appointmentType}</p>
-        ) : null}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="message">{content.form.labels.message} *</Label>
+        <Label htmlFor="message">{content.form.message}</Label>
         <Textarea
           id="message"
-          value={formData.message}
-          onChange={(e) => updateField('message', e.target.value)}
-          placeholder={content.form.placeholders.message}
           rows={6}
-          aria-invalid={Boolean(fieldErrors.message)}
+          required
           disabled={status === 'submitting'}
+          value={formData.message}
+          placeholder={content.form.placeholders.message}
+          onChange={(event) => updateField('message', event.target.value)}
         />
-        {fieldErrors.message ? <p className="text-sm text-destructive">{fieldErrors.message}</p> : null}
       </div>
 
-      {status === 'error' && errorMessage ? (
+      {status === 'error' ? (
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-destructive"
+          className="flex items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-destructive"
         >
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-            <div>
-              <p className="font-medium">{content.form.errorTitle}</p>
-              <p className="text-sm">{errorMessage}</p>
-            </div>
-          </div>
+          <AlertCircle className="h-5 w-5 shrink-0" />
+          <p className="text-sm">{content.form.errorMessage}</p>
         </motion.div>
       ) : null}
 
@@ -268,7 +251,7 @@ export function ContactForm({ locale, content }: ContactFormProps) {
         type="submit"
         size="lg"
         disabled={status === 'submitting'}
-        className="w-full rounded-full bg-accent-purple text-white hover:bg-accent-purple-deep"
+        className="h-14 w-full rounded-[18px] bg-gradient-to-r from-accent-purple to-[#8b4df6] text-white hover:from-[#8b4df6] hover:to-accent-purple-deep"
       >
         {status === 'submitting' ? (
           <>

@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
-import { defaultLocale } from '@/src/lib/site-content'
 
-export default function RootPage() {
-  redirect(`/${defaultLocale}`)
+export default function HomePage() {
+  redirect('/en')
 }
